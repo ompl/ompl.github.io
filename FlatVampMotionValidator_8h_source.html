@@ -1,0 +1,555 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="light-mode">
+<head>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ompl: ompl/vamp/FlatVampMotionValidator.h Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="ompl.css" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="ompl.css" rel="stylesheet">
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark">
+      <a class="navbar-brand" href="./index.html">OMPL</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="download.html">Download</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="docDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Documentation</a>
+            <div class="dropdown-menu" aria-labelledby="docDropdown">
+              <a class="dropdown-item" href="https://ompl.kavrakilab.org/OMPL_Primer.pdf">Primer</a>
+              <a class="dropdown-item" href="installation.html">Installation</a>
+              <a class="dropdown-item" href="tutorials.html">Tutorials</a>
+              <a class="dropdown-item" href="demos.html">Demos</a>
+              <a class="dropdown-item" href="python.html">Python Bindings</a>
+              <a class="dropdown-item" href="planners.html">Available Planners</a>
+              <a class="dropdown-item" href="plannerTerminationConditions.html">Planner Termination Conditions</a>
+              <a class="dropdown-item" href="benchmark.html">Benchmarking Planners</a>
+              <a class="dropdown-item" href="spaces.html">Available State Spaces</a>
+              <a class="dropdown-item" href="optimalPlanning.html">Optimal Planning</a>
+              <a class="dropdown-item" href="constrainedPlanning.html">Constrained Planning</a>
+              <a class="dropdown-item" href="multiLevelPlanning.html">Multilevel Planning</a>
+              <a class="dropdown-item" href="FAQ.html">FAQ</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">External links</div>
+              <a class="dropdown-item" href="http://moveit.ros.org">MoveIt</a>
+              <a class="dropdown-item" href="http://plannerarena.org">Planner Arena</a>
+              <a class="dropdown-item" href="https://www.youtube.com/watch?v=jWHYR5OYqjQ">ICRA 2026 Tutorial</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="integration.html">OMPL Integrations</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="codeDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Code</a>
+            <div class="dropdown-menu" aria-labelledby="codeDropdown">
+              <a class="dropdown-item" href="api_overview.html">API Overview</a>
+              <a class="dropdown-item" href="annotated.html">Classes</a>
+              <a class="dropdown-item" href="files.html">Files</a>
+              <a class="dropdown-item" href="styleGuide.html">Style Guide</a>
+              <a class="dropdown-item" href="https://github.com/ompl/ompl">OMPL on GitHub</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://github.com/ompl/ompl/issues">Issues</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+            <div class="dropdown-menu" aria-labelledby="communityDropdown">
+              <a class="dropdown-item" href="support.html">Get Support</a>
+              <a class="dropdown-item" href="developers.html">Developers/Contributors</a>
+              <a class="dropdown-item" href="contrib.html">Submit a Contribution</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About</a>
+            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <a class="dropdown-item" href="license.html">License</a>
+              <a class="dropdown-item" href="citations.html">Citations</a>
+              <a class="dropdown-item" href="acknowledgements.html">Acknowledgments</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://ompl.kavrakilab.org/blog.html">Blog</a></li>
+        </ul>
+                <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </div>
+    </nav>
+  <div class="container" role="main">
+    <div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>ompl</b></li><li class="navelem"><b>vamp</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">FlatVampMotionValidator.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;ompl/base/MotionValidator.h&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;ompl/base/SpaceInformation.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;ompl/base/State.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;ompl/base/spaces/RealVectorStateSpace.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;ompl/base/spaces/flat/FlatChart.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;ompl/base/spaces/flat/FlatMotion.h&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;ompl/base/spaces/flat/FlatStateSpace.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;ompl/util/Exception.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vamp/collision/environment.hh&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vamp/vector.hh&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;boost/container/small_vector.hpp&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span>ompl::vamp</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceompl_1_1base.html">ob</a> = ompl::base;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">template</span> &lt;std::<span class="keywordtype">size_t</span> dimension, std::<span class="keywordtype">size_t</span> rake = ::vamp::FloatVectorW<span class="keywordtype">id</span>th&gt;</div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotion.html">   29</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#aaaf2c68d70989cedcdda8764f7b65d5b">FlatVampMotion</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keyword">using </span>Vector = ::vamp::FloatVector&lt;rake&gt;;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotion.html#a5324532b85f86891577e1c67a1d49d99">   35</a></span>        <span class="keyword">using </span><a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotion.html#a5324532b85f86891577e1c67a1d49d99">Block</a> = ::vamp::FloatVector&lt;rake, dimension&gt;;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotion.html#aaaf2c68d70989cedcdda8764f7b65d5b">   38</a></span>        <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#aaaf2c68d70989cedcdda8764f7b65d5b">FlatVampMotion</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1FlatMotion.html">ob::FlatMotion</a> &amp;motion, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">levels</a>) : levels_(<a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">levels</a>)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            <span class="keywordflow">if</span> (motion.<a class="code hl_function" href="classompl_1_1base_1_1FlatMotion.html#ac80a5a4fb9bfb74872a2858c73e25f03">outputDimension</a>() != dimension)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                <span class="keywordflow">throw</span> <a class="code hl_class" href="classompl_1_1Exception.html">Exception</a>(<span class="stringliteral">&quot;FlatVampMotion needs a motion with one column per flat output dimension&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keyword">const</span> Eigen::MatrixXd &amp;coefficients = motion.<a class="code hl_function" href="classompl_1_1base_1_1FlatMotion.html#a1215aa6bab753e56ba18fc3f13e3c039">coefficients</a>();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <span class="keyword">const</span> <span class="keyword">auto</span> rows = <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span> <span class="keywordtype">int</span><span class="keyword">&gt;</span>(coefficients.rows());</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <span class="comment">// Differentiating l times brings the falling factorial (q + l)! / q! down onto the coefficient</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            <span class="comment">// of power q + l, which becomes the coefficient of power q at level l.</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            offsets_.push_back(0u);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level = 0; level &lt; <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">levels</a>; ++level)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> powers = rows &gt; level ? rows - level : 1u;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> power = 0; power &lt; powers; ++power)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                    <span class="keywordtype">double</span> scale = 1.;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> factor = power + 1u; factor &lt;= power + level; ++factor)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                        scale *= factor;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                    <span class="keywordflow">for</span> (std::size_t axis = 0; axis &lt; dimension; ++axis)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                    {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                        <span class="keyword">const</span> <span class="keywordtype">double</span> value = power + level &lt; rows ? scale * coefficients(power + level, axis) : 0.;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                        coefficients_.push_back(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(value));</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                offsets_.push_back(offsets_.back() + powers);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        }</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">   69</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">levels</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">return</span> levels_;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        }</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotion.html#a55e2f6d925d925435196e4f3daa7b4d6">   79</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotion.html#a55e2f6d925d925435196e4f3daa7b4d6">evaluate</a>(<span class="keyword">const</span> Vector &amp;<a class="code hl_namespace" href="namespaceompl_1_1time.html">time</a>, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level, <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotion.html#a5324532b85f86891577e1c67a1d49d99">Block</a> &amp;out)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keyword">const</span> std::size_t first = offsets_[level];</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            <span class="keyword">const</span> std::size_t top = offsets_[level + 1u] - 1u;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <span class="keywordflow">for</span> (std::size_t axis = 0; axis &lt; dimension; ++axis)</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                Vector value = Vector::fill(coefficients_[top * dimension + axis]);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                <span class="keywordflow">for</span> (std::size_t power = top; power-- &gt; first;)</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                    value = value * <a class="code hl_namespace" href="namespaceompl_1_1time.html">time</a> + coefficients_[power * dimension + axis];</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                out[axis] = value;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        }</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> levels_;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        boost::container::small_vector&lt;std::size_t, 8&gt; offsets_;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        boost::container::small_vector&lt;float, 16 * dimension&gt; coefficients_;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    };</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Robot, std::<span class="keywordtype">size_t</span> rake = ::vamp::FloatVectorW<span class="keywordtype">id</span>th&gt;</div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="};">
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html">  120</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a33ffd195f0a9660f7b7a9746faeec07e">FlatVampMotionValidator</a> : <span class="keyword">public</span> <a class="code hl_class" href="classompl_1_1base_1_1MotionValidator.html">ob::MotionValidator</a></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keyword">using </span>Environment = ::vamp::collision::Environment&lt;::vamp::FloatVector&lt;rake&gt;&gt;;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keyword">using </span>Vector = ::vamp::FloatVector&lt;rake&gt;;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">  128</a></span>        <span class="keyword">using </span><a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> = <span class="keyword">typename</span> Robot::template ConfigurationBlock&lt;rake&gt;;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="foldopen" id="foldopen00132" data-start="{" data-end="}">
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a33ffd195f0a9660f7b7a9746faeec07e">  132</a></span>        <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a33ffd195f0a9660f7b7a9746faeec07e">FlatVampMotionValidator</a>(<a class="code hl_class" href="classompl_1_1base_1_1SpaceInformation.html">ob::SpaceInformation</a> *si, <span class="keyword">const</span> Environment &amp;env) : <a class="code hl_namespace" href="namespaceompl_1_1base.html">ob</a>::<a class="code hl_function" href="classompl_1_1base_1_1MotionValidator.html#a15055e5f4def52f36c570ec7027ba158">MotionValidator</a>(si), <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>(env)</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a7c502c6335c1cdc2de441e0cddcaaba4">defaultSettings</a>();</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        }</div>
+</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ae5434e667edb2f72186fee505da22647">  139</a></span>        <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ae5434e667edb2f72186fee505da22647">FlatVampMotionValidator</a>(<span class="keyword">const</span> ob::SpaceInformationPtr &amp;si, <span class="keyword">const</span> Environment &amp;env)</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>          : <a class="code hl_namespace" href="namespaceompl_1_1base.html">ob</a>::<a class="code hl_function" href="classompl_1_1base_1_1MotionValidator.html#a15055e5f4def52f36c570ec7027ba158">MotionValidator</a>(si), <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>(env)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a7c502c6335c1cdc2de441e0cddcaaba4">defaultSettings</a>();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        }</div>
+</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <a class="code hl_class" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html">~FlatVampMotionValidator</a>() <span class="keyword">override</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a5f9ff2362979507d7d02499469e0b7f4">  149</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a5f9ff2362979507d7d02499469e0b7f4">checkMotion</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">ob::State</a> *s1, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">ob::State</a> *s2)<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> result = sweep(s1, s2);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            <span class="keywordflow">if</span> (result)</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                <a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#ae66b1bf994516a3abd2f7f8548731bc8">valid_</a>++;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                <a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#aefa042881c1060d57cc9bd28f5df7cac">invalid_</a>++;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        }</div>
+</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="foldopen" id="foldopen00166" data-start="{" data-end="}">
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a32d581f4c9d3884efbd5f2afbdcb89ff">  166</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a32d581f4c9d3884efbd5f2afbdcb89ff">checkMotion</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">ob::State</a> *s1, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">ob::State</a> *s2,</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                         std::pair&lt;ob::State *, double&gt; &amp;lastValid)<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> result = march(s1, s2, lastValid);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            <span class="keywordflow">if</span> (result)</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                <a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#ae66b1bf994516a3abd2f7f8548731bc8">valid_</a>++;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                <a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#aefa042881c1060d57cc9bd28f5df7cac">invalid_</a>++;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        }</div>
+</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">protected</span>:</div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a848c5c520159c70013d949e1970b2517">  180</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a848c5c520159c70013d949e1970b2517">checkCollisions</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> &amp;block)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>.attachments ? Robot::template fkcc_attach&lt;rake&gt;(<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>, block) :</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                                      Robot::template fkcc&lt;rake&gt;(<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>, block);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        }</div>
+</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="foldopen" id="foldopen00188" data-start="{" data-end="}">
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a7c502c6335c1cdc2de441e0cddcaaba4">  188</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a7c502c6335c1cdc2de441e0cddcaaba4">defaultSettings</a>()</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        {</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a> = <span class="keyword">dynamic_cast&lt;</span><a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace.html">ob::FlatStateSpace</a> *<span class="keyword">&gt;</span>(<a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#a2629e7715db18fd173b54392db71e4c0">si_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1SpaceInformation.html#adc8d227d7639ae4311cdcd7244d8d97f">getStateSpace</a>().get());</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a> == <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                <span class="keywordflow">throw</span> <a class="code hl_function" href="classompl_1_1Exception.html#a05c4147e7f0bc1e3c1e0993eddabb4bf">Exception</a>(<span class="stringliteral">&quot;FlatVampMotionValidator needs a FlatStateSpace&quot;</span>);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ab70d5449cf5f23915639f608c6f0cfb6">getOutputDimension</a>() != Robot::dimension)</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                <span class="keywordflow">throw</span> <a class="code hl_function" href="classompl_1_1Exception.html#a05c4147e7f0bc1e3c1e0993eddabb4bf">Exception</a>(<span class="stringliteral">&quot;FlatVampMotionValidator needs one flat output dimension per joint&quot;</span>);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <span class="keywordflow">if</span> (<span class="keyword">dynamic_cast&lt;</span><span class="keyword">const </span><a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace.html">ob::RealVectorStateSpace</a> *<span class="keyword">&gt;</span>(<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">getOutputSpace</a>().get()) == <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                <span class="keywordflow">throw</span> <a class="code hl_function" href="classompl_1_1Exception.html#a05c4147e7f0bc1e3c1e0993eddabb4bf">Exception</a>(<span class="stringliteral">&quot;FlatVampMotionValidator needs a flat output space deriving from &quot;</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>                                <span class="stringliteral">&quot;RealVectorStateSpace&quot;</span>);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <span class="keywordflow">if</span> (<span class="keyword">dynamic_cast&lt;</span><span class="keyword">const </span><a class="code hl_class" href="classompl_1_1base_1_1RealVectorFlatChart.html">ob::RealVectorFlatChart</a> *<span class="keyword">&gt;</span>(<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a564b9274998f3a669dd38015df9b19cf">getChart</a>().get()) == <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                <span class="keywordflow">throw</span> <a class="code hl_function" href="classompl_1_1Exception.html#a05c4147e7f0bc1e3c1e0993eddabb4bf">Exception</a>(<span class="stringliteral">&quot;FlatVampMotionValidator needs a RealVectorFlatChart&quot;</span>);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        }</div>
+</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">  203</a></span>        <a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace.html">ob::FlatStateSpace</a> *<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno"><a class="line" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">  206</a></span>        <span class="keyword">const</span> Environment &amp;<a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">env_</a>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keyword">using </span>LevelValues = boost::container::small_vector&lt;float, 3 * Robot::dimension&gt;;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> *levelValues(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">ob::State</a> *state, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            <span class="keyword">const</span> <span class="keyword">auto</span> *flat = state-&gt;<a class="code hl_function" href="classompl_1_1base_1_1State.html#af1b51b919c418c1625ed42a3c36f2be2">as</a>&lt;<a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html">ob::FlatStateSpace::StateType</a>&gt;();</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            <span class="keywordflow">if</span> (level == 0u)</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>                <span class="keywordflow">return</span> flat-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#aa9e6140270e413372dba83d13c2d1ba1">output</a>()-&gt;template as&lt;ob::RealVectorStateSpace::StateType&gt;()-&gt;values;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">return</span> flat-&gt;derivative(level)-&gt;values;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1RealVectorBounds.html">ob::RealVectorBounds</a> &amp;levelBounds(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            <span class="keywordflow">if</span> (level == 0u)</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">getOutputSpace</a>()-&gt;as&lt;<a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace.html">ob::RealVectorStateSpace</a>&gt;()-&gt;getBounds();</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a988aa70ddee2507f2fb1121fcafe54e6">getDerivativeSpace</a>(level)-&gt;<a class="code hl_function" href="classompl_1_1base_1_1RealVectorStateSpace.html#acccf7e730237bd3e900ab93a5c3b7bb7">getBounds</a>();</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keyword">struct </span>Edge</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            FlatVampMotion&lt;Robot::dimension, rake&gt; motion;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            std::array&lt;float, Robot::dimension&gt; start;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            std::uint64_t batches;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            <span class="keywordtype">float</span> step;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        };</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordtype">void</span> readBounds(LevelValues &amp;low, LevelValues &amp;high)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level = 0; level &lt; <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">getOrder</a>(); ++level)</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            {</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>                <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1RealVectorBounds.html">ob::RealVectorBounds</a> &amp;bounds = levelBounds(level);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                <span class="keywordflow">for</span> (std::size_t joint = 0; joint &lt; Robot::dimension; ++joint)</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>                {</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>                    low.push_back(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(bounds.low[joint]));</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>                    high.push_back(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(bounds.high[joint]));</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>                }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            }</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        }</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordtype">bool</span> isValidState(<span class="keyword">const</span> ob::State *state, <span class="keyword">const</span> LevelValues &amp;low, <span class="keyword">const</span> LevelValues &amp;high)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level = 0; level &lt; <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">getOrder</a>(); ++level)</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>            {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> *values = levelValues(state, level);</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>                <span class="keywordflow">for</span> (std::size_t joint = 0; joint &lt; Robot::dimension; ++joint)</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>                {</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>                    <span class="keyword">const</span> std::size_t i = level * Robot::dimension + joint;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>                    <span class="keyword">const</span> <span class="keyword">auto</span> value = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(values[joint]);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                    <span class="keywordflow">if</span> (!(value &gt;= low[i] &amp;&amp; value &lt;= high[i]))</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>                        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>                }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>            }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> block;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *values = levelValues(state, 0u);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            <span class="keywordflow">for</span> (std::size_t joint = 0; joint &lt; Robot::dimension; ++joint)</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>                block[joint] = Vector::fill(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(values[joint]));</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a848c5c520159c70013d949e1970b2517">checkCollisions</a>(block);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        }</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        Edge prepare(<span class="keyword">const</span> ob::State *s1, <span class="keyword">const</span> ob::FlatMotion &amp;motion)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            <span class="comment">// The far end gets checked on its own, so only the interior is left.</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> interior = <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a97067fb3f1491e23c56cf53470fa4ef3">validSegmentCount</a>(motion) - 1u;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            <span class="keyword">const</span> std::uint64_t batches = (interior + rake - 1u) / rake;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            <span class="comment">// The motion runs in the chart at s1, so its flat output is the displacement from the joints of</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            <span class="comment">// s1, and adding those joints back gives the configuration.</span></div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> *startValues = levelValues(s1, 0u);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>            std::array&lt;float, Robot::dimension&gt; start{};</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>            <span class="keywordflow">for</span> (std::size_t joint = 0; joint &lt; Robot::dimension; ++joint)</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>                start[joint] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(startValues[joint]);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>            <span class="keywordflow">return</span> {FlatVampMotion&lt;Robot::dimension, rake&gt;(motion, <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">getOrder</a>()), start, batches,</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>                    <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(motion.<a class="code hl_function" href="classompl_1_1base_1_1FlatMotion.html#a1467cb8fa54b060a133c960369b1676f">duration</a>() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(rake * batches + 1u))};</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        }</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span></div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keywordtype">bool</span> isValidBatch(<span class="keyword">const</span> Edge &amp;edge, <span class="keyword">const</span> Vector &amp;sample, <span class="keyword">const</span> LevelValues &amp;low, <span class="keyword">const</span> LevelValues &amp;high,</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>                          <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> &amp;block, <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> &amp;derivative)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>            <span class="keyword">const</span> Vector time = sample * edge.step;</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            <span class="comment">// Every lane starts out inside the bounds, since time is never NaN here.</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>            Vector inside = time == time;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>            <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level = 0; level &lt; <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">getOrder</a>(); ++level)</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>            {</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>                <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> &amp;values = level == 0u ? block : derivative;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>                edge.motion.evaluate(time, level, values);</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>                <span class="keywordflow">for</span> (std::size_t joint = 0; joint &lt; Robot::dimension; ++joint)</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>                {</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>                    <span class="keyword">const</span> std::size_t i = level * Robot::dimension + joint;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>                    <span class="keywordflow">if</span> (level == 0u)</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>                        values[joint] = values[joint] + edge.start[joint];</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>                    inside = inside &amp; (values[joint] &gt;= low[i]) &amp; (values[joint] &lt;= high[i]);</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>                }</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>            }</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>            <span class="keywordflow">return</span> inside.all() &amp;&amp; <a class="code hl_function" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a848c5c520159c70013d949e1970b2517">checkCollisions</a>(block);</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        }</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span></div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        <span class="keywordtype">bool</span> sweep(<span class="keyword">const</span> ob::State *s1, <span class="keyword">const</span> ob::State *s2)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            <span class="comment">// Most rejected motions end somewhere invalid, and checking s2 first catches those without</span></div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>            <span class="comment">// paying for a steer.</span></div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            LevelValues low, high;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            readBounds(low, high);</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <span class="keywordflow">if</span> (!isValidState(s2, low, high))</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            <span class="keyword">const</span> std::optional&lt;ob::FlatMotion&gt; motion = <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861">steer</a>(s1, s2);</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keywordflow">if</span> (!motion.has_value())</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            <span class="keyword">const</span> Edge edge = prepare(s1, *motion);</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            std::array&lt;float, rake&gt; tops{};</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>            <span class="keywordflow">for</span> (std::size_t lane = 0; lane &lt; rake; ++lane)</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>                tops[lane] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>((lane + 1u) * edge.batches);</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            <span class="keyword">const</span> Vector top(tops);</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>            <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> block, derivative;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>            <span class="keywordflow">for</span> (std::uint64_t batch = 0; batch &lt; edge.batches; ++batch)</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>                <span class="keywordflow">if</span> (!isValidBatch(edge, top - <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(batch), low, high, block, derivative))</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        }</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span></div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        <span class="keywordtype">bool</span> march(<span class="keyword">const</span> ob::State *s1, <span class="keyword">const</span> ob::State *s2, std::pair&lt;ob::State *, double&gt; &amp;lastValid)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>            LevelValues low, high;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>            readBounds(low, high);</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>            <span class="keyword">const</span> std::optional&lt;ob::FlatMotion&gt; motion = <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861">steer</a>(s1, s2);</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>            std::uint64_t passed = 0u;</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>            std::uint64_t samples = 0u;</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>            <span class="keywordtype">bool</span> result = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>            <span class="keywordflow">if</span> (motion.has_value())</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>            {</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>                <span class="keyword">const</span> Edge edge = prepare(s1, *motion);</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                samples = rake * edge.batches;</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span> </div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>                std::array&lt;float, rake&gt; firsts{};</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>                <span class="keywordflow">for</span> (std::size_t lane = 0; lane &lt; rake; ++lane)</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>                    firsts[lane] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(lane + 1u);</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>                <span class="keyword">const</span> Vector first(firsts);</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>                <a class="code hl_typedef" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">Block</a> block, derivative;</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>                <span class="keywordflow">for</span> (; passed &lt; samples; passed += rake)</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>                    <span class="keywordflow">if</span> (!isValidBatch(edge, first + <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(passed), low, high, block, derivative))</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>                    {</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>                        result = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>                        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>                    }</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            }</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span> </div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>            <span class="keywordflow">if</span> (result &amp;&amp; isValidState(s2, low, high))</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span> </div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>            lastValid.second = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(passed) / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(samples + 1u);</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>            <span class="keywordflow">if</span> (lastValid.first != <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>            {</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>                <span class="keywordflow">if</span> (passed == 0u)</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>                    <a class="code hl_variable" href="classompl_1_1base_1_1MotionValidator.html#a2629e7715db18fd173b54392db71e4c0">si_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1SpaceInformation.html#ace85769316418c8108e9fc7ebf5932b9">copyState</a>(lastValid.first, s1);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>                    <a class="code hl_variable" href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">stateSpace_</a>-&gt;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">interpolate</a>(s1, *motion, lastValid.second, lastValid.first);</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>            }</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        }</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    };</div>
+</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>}  <span class="comment">// namespace ompl::vamp</span></div>
+<div class="ttc" id="aclassompl_1_1Exception_html"><div class="ttname"><a href="classompl_1_1Exception.html">ompl::Exception</a></div><div class="ttdoc">The exception type for ompl.</div><div class="ttdef"><b>Definition</b> <a href="Exception_8h_source.html#l00046">Exception.h:47</a></div></div>
+<div class="ttc" id="aclassompl_1_1Exception_html_a05c4147e7f0bc1e3c1e0993eddabb4bf"><div class="ttname"><a href="classompl_1_1Exception.html#a05c4147e7f0bc1e3c1e0993eddabb4bf">ompl::Exception::Exception</a></div><div class="ttdeci">Exception(const std::string &amp;what)</div><div class="ttdoc">This is just a wrapper on std::runtime_error.</div><div class="ttdef"><b>Definition</b> <a href="Exception_8h_source.html#l00050">Exception.h:50</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatMotion_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatMotion.html">ompl::base::FlatMotion</a></div><div class="ttdoc">The polynomial curve joining one pair of flat states of a differentially flat system.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00068">FlatMotion.h:69</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatMotion_html_a1215aa6bab753e56ba18fc3f13e3c039"><div class="ttname"><a href="classompl_1_1base_1_1FlatMotion.html#a1215aa6bab753e56ba18fc3f13e3c039">ompl::base::FlatMotion::coefficients</a></div><div class="ttdeci">const Eigen::MatrixXd &amp; coefficients() const</div><div class="ttdoc">The ascending-power coefficient matrix.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00083">FlatMotion.h:83</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatMotion_html_a1467cb8fa54b060a133c960369b1676f"><div class="ttname"><a href="classompl_1_1base_1_1FlatMotion.html#a1467cb8fa54b060a133c960369b1676f">ompl::base::FlatMotion::duration</a></div><div class="ttdeci">double duration() const</div><div class="ttdoc">The length of the time interval the curve covers.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00089">FlatMotion.h:89</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatMotion_html_ac80a5a4fb9bfb74872a2858c73e25f03"><div class="ttname"><a href="classompl_1_1base_1_1FlatMotion.html#ac80a5a4fb9bfb74872a2858c73e25f03">ompl::base::FlatMotion::outputDimension</a></div><div class="ttdeci">unsigned int outputDimension() const</div><div class="ttdoc">The number of flat output dimensions the curve moves through.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00102">FlatMotion.h:102</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html">ompl::base::FlatStateSpace::StateType</a></div><div class="ttdoc">A flat output stacked with its derivatives.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00090">FlatStateSpace.h:91</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html_aa9e6140270e413372dba83d13c2d1ba1"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#aa9e6140270e413372dba83d13c2d1ba1">ompl::base::FlatStateSpace::StateType::output</a></div><div class="ttdeci">State * output()</div><div class="ttdoc">The flat output.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00094">FlatStateSpace.h:94</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html">ompl::base::FlatStateSpace</a></div><div class="ttdoc">A state space for planning with a differentially flat system.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00086">FlatStateSpace.h:87</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a1e2a116feea20e0f2784e4b5172b84c3"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">ompl::base::FlatStateSpace::getOutputSpace</a></div><div class="ttdeci">const StateSpacePtr &amp; getOutputSpace() const</div><div class="ttdoc">The flat output space supplied at construction.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00192">FlatStateSpace.h:192</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a2bcd76d9e79d446e71409d0894ea1861"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861">ompl::base::FlatStateSpace::steer</a></div><div class="ttdeci">virtual std::optional&lt; FlatMotion &gt; steer(const State *from, const State *to) const</div><div class="ttdoc">The motion from from to to, or nothing when both are the same state at rest and there&#39;s nothing to st...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00332">FlatStateSpace.cpp:332</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a3d9e4c42411640b4c46ac5583e2b0c80"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">ompl::base::FlatStateSpace::interpolate</a></div><div class="ttdeci">void interpolate(const State *from, const State *to, double t, State *state) const override</div><div class="ttdoc">The state reached by following the steering polynomial from from toward to for t of its duration.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00370">FlatStateSpace.cpp:370</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a4088e5479a8e12175f404900e503c71c"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">ompl::base::FlatStateSpace::getOrder</a></div><div class="ttdeci">unsigned int getOrder() const</div><div class="ttdoc">The number of derivative levels a state carries, counting the flat output itself.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00180">FlatStateSpace.h:180</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a564b9274998f3a669dd38015df9b19cf"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a564b9274998f3a669dd38015df9b19cf">ompl::base::FlatStateSpace::getChart</a></div><div class="ttdeci">const FlatChartPtr &amp; getChart() const</div><div class="ttdoc">The chart containing steering polynomials.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00198">FlatStateSpace.h:198</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a97067fb3f1491e23c56cf53470fa4ef3"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a97067fb3f1491e23c56cf53470fa4ef3">ompl::base::FlatStateSpace::validSegmentCount</a></div><div class="ttdeci">unsigned int validSegmentCount(const State *state1, const State *state2) const override</div><div class="ttdoc">Calculate the number of segments of maximal valid length on the motion from state1 to state2.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00431">FlatStateSpace.cpp:431</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a988aa70ddee2507f2fb1121fcafe54e6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a988aa70ddee2507f2fb1121fcafe54e6">ompl::base::FlatStateSpace::getDerivativeSpace</a></div><div class="ttdeci">RealVectorStateSpace * getDerivativeSpace(unsigned int level) const</div><div class="ttdoc">The component holding derivative level level, which has to be between 1 and the order minus one.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00205">FlatStateSpace.h:205</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab70d5449cf5f23915639f608c6f0cfb6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab70d5449cf5f23915639f608c6f0cfb6">ompl::base::FlatStateSpace::getOutputDimension</a></div><div class="ttdeci">unsigned int getOutputDimension() const</div><div class="ttdoc">The number of flat output dimensions.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8h_source.html#l00186">FlatStateSpace.h:186</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MotionValidator_html"><div class="ttname"><a href="classompl_1_1base_1_1MotionValidator.html">ompl::base::MotionValidator</a></div><div class="ttdoc">Abstract definition for a class checking the validity of motions – path segments between states....</div><div class="ttdef"><b>Definition</b> <a href="MotionValidator_8h_source.html#l00064">MotionValidator.h:65</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MotionValidator_html_a15055e5f4def52f36c570ec7027ba158"><div class="ttname"><a href="classompl_1_1base_1_1MotionValidator.html#a15055e5f4def52f36c570ec7027ba158">ompl::base::MotionValidator::MotionValidator</a></div><div class="ttdeci">MotionValidator(SpaceInformation *si)</div><div class="ttdoc">Constructor.</div><div class="ttdef"><b>Definition</b> <a href="MotionValidator_8h_source.html#l00068">MotionValidator.h:68</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MotionValidator_html_a2629e7715db18fd173b54392db71e4c0"><div class="ttname"><a href="classompl_1_1base_1_1MotionValidator.html#a2629e7715db18fd173b54392db71e4c0">ompl::base::MotionValidator::si_</a></div><div class="ttdeci">SpaceInformation * si_</div><div class="ttdoc">The instance of space information this state validity checker operates on.</div><div class="ttdef"><b>Definition</b> <a href="MotionValidator_8h_source.html#l00133">MotionValidator.h:133</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MotionValidator_html_ae66b1bf994516a3abd2f7f8548731bc8"><div class="ttname"><a href="classompl_1_1base_1_1MotionValidator.html#ae66b1bf994516a3abd2f7f8548731bc8">ompl::base::MotionValidator::valid_</a></div><div class="ttdeci">unsigned int valid_</div><div class="ttdoc">Number of valid segments.</div><div class="ttdef"><b>Definition</b> <a href="MotionValidator_8h_source.html#l00136">MotionValidator.h:136</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MotionValidator_html_aefa042881c1060d57cc9bd28f5df7cac"><div class="ttname"><a href="classompl_1_1base_1_1MotionValidator.html#aefa042881c1060d57cc9bd28f5df7cac">ompl::base::MotionValidator::invalid_</a></div><div class="ttdeci">unsigned int invalid_</div><div class="ttdoc">Number of invalid segments.</div><div class="ttdef"><b>Definition</b> <a href="MotionValidator_8h_source.html#l00139">MotionValidator.h:139</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorBounds_html"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorBounds.html">ompl::base::RealVectorBounds</a></div><div class="ttdoc">The lower and upper bounds for an Rn space.</div><div class="ttdef"><b>Definition</b> <a href="RealVectorBounds_8h_source.html#l00047">RealVectorBounds.h:48</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorFlatChart_html"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorFlatChart.html">ompl::base::RealVectorFlatChart</a></div><div class="ttdoc">The chart over an ompl::base::RealVectorStateSpace, whose coordinates are the displacement from the o...</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8h_source.html#l00117">FlatChart.h:118</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorStateSpace_html"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorStateSpace.html">ompl::base::RealVectorStateSpace</a></div><div class="ttdoc">A state space representing Rn. The distance function is the L2 norm.</div><div class="ttdef"><b>Definition</b> <a href="RealVectorStateSpace_8h_source.html#l00073">RealVectorStateSpace.h:74</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorStateSpace_html_acccf7e730237bd3e900ab93a5c3b7bb7"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorStateSpace.html#acccf7e730237bd3e900ab93a5c3b7bb7">ompl::base::RealVectorStateSpace::getBounds</a></div><div class="ttdeci">const RealVectorBounds &amp; getBounds() const</div><div class="ttdoc">Get the bounds for this state space.</div><div class="ttdef"><b>Definition</b> <a href="RealVectorStateSpace_8h_source.html#l00130">RealVectorStateSpace.h:130</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SpaceInformation_html"><div class="ttname"><a href="classompl_1_1base_1_1SpaceInformation.html">ompl::base::SpaceInformation</a></div><div class="ttdoc">The base class for space information. This contains all the information about the space planning is d...</div><div class="ttdef"><b>Definition</b> <a href="base_2SpaceInformation_8h_source.html#l00081">SpaceInformation.h:82</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SpaceInformation_html_ace85769316418c8108e9fc7ebf5932b9"><div class="ttname"><a href="classompl_1_1base_1_1SpaceInformation.html#ace85769316418c8108e9fc7ebf5932b9">ompl::base::SpaceInformation::copyState</a></div><div class="ttdeci">void copyState(State *destination, const State *source) const</div><div class="ttdoc">Copy a state to another.</div><div class="ttdef"><b>Definition</b> <a href="base_2SpaceInformation_8h_source.html#l00251">SpaceInformation.h:251</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SpaceInformation_html_adc8d227d7639ae4311cdcd7244d8d97f"><div class="ttname"><a href="classompl_1_1base_1_1SpaceInformation.html#adc8d227d7639ae4311cdcd7244d8d97f">ompl::base::SpaceInformation::getStateSpace</a></div><div class="ttdeci">const StateSpacePtr &amp; getStateSpace() const</div><div class="ttdoc">Return the instance of the used state space.</div><div class="ttdef"><b>Definition</b> <a href="base_2SpaceInformation_8h_source.html#l00100">SpaceInformation.h:100</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1State_html"><div class="ttname"><a href="classompl_1_1base_1_1State.html">ompl::base::State</a></div><div class="ttdoc">Definition of an abstract state.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00049">State.h:50</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1State_html_af1b51b919c418c1625ed42a3c36f2be2"><div class="ttname"><a href="classompl_1_1base_1_1State.html#af1b51b919c418c1625ed42a3c36f2be2">ompl::base::State::as</a></div><div class="ttdeci">const T * as() const</div><div class="ttdoc">Cast this instance to a desired type.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00066">State.h:66</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html">ompl::vamp::FlatVampMotionValidator</a></div><div class="ttdoc">A motion validator for ompl::base::FlatStateSpace over a VAMP robot, which checks rake samples in one...</div><div class="ttdef"><b>Definition</b> <a href="#l00120">FlatVampMotionValidator.h:121</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a32d581f4c9d3884efbd5f2afbdcb89ff"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a32d581f4c9d3884efbd5f2afbdcb89ff">ompl::vamp::FlatVampMotionValidator::checkMotion</a></div><div class="ttdeci">bool checkMotion(const ob::State *s1, const ob::State *s2, std::pair&lt; ob::State *, double &gt; &amp;lastValid) const override</div><div class="ttdoc">Whether every sample along the motion from s1 to s2 is valid, assuming s1 already is.</div><div class="ttdef"><b>Definition</b> <a href="#l00166">FlatVampMotionValidator.h:166</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a33ffd195f0a9660f7b7a9746faeec07e"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a33ffd195f0a9660f7b7a9746faeec07e">ompl::vamp::FlatVampMotionValidator::FlatVampMotionValidator</a></div><div class="ttdeci">FlatVampMotionValidator(ob::SpaceInformation *si, const Environment &amp;env)</div><div class="ttdoc">Validate motions in the flat state space si plans in against env, which has to outlive this validator...</div><div class="ttdef"><b>Definition</b> <a href="#l00132">FlatVampMotionValidator.h:132</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a555b6873747e5417d861dccef5ff37cb"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a555b6873747e5417d861dccef5ff37cb">ompl::vamp::FlatVampMotionValidator::stateSpace_</a></div><div class="ttdeci">ob::FlatStateSpace * stateSpace_</div><div class="ttdoc">The flat state space the motions run through.</div><div class="ttdef"><b>Definition</b> <a href="#l00203">FlatVampMotionValidator.h:203</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a5f9ff2362979507d7d02499469e0b7f4"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a5f9ff2362979507d7d02499469e0b7f4">ompl::vamp::FlatVampMotionValidator::checkMotion</a></div><div class="ttdeci">bool checkMotion(const ob::State *s1, const ob::State *s2) const override</div><div class="ttdoc">Whether every sample along the motion from s1 to s2 is valid, assuming s1 already is.</div><div class="ttdef"><b>Definition</b> <a href="#l00149">FlatVampMotionValidator.h:149</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a7c502c6335c1cdc2de441e0cddcaaba4"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a7c502c6335c1cdc2de441e0cddcaaba4">ompl::vamp::FlatVampMotionValidator::defaultSettings</a></div><div class="ttdeci">void defaultSettings()</div><div class="ttdoc">Take the flat state space out of the space information, throwing unless it plans for Robot.</div><div class="ttdef"><b>Definition</b> <a href="#l00188">FlatVampMotionValidator.h:188</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a848c5c520159c70013d949e1970b2517"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a848c5c520159c70013d949e1970b2517">ompl::vamp::FlatVampMotionValidator::checkCollisions</a></div><div class="ttdeci">virtual bool checkCollisions(const Block &amp;block) const</div><div class="ttdoc">Whether the robot in every configuration of block collides with nothing in the environment.</div><div class="ttdef"><b>Definition</b> <a href="#l00180">FlatVampMotionValidator.h:180</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_a97e9b1589e14bede487495912920eeac"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#a97e9b1589e14bede487495912920eeac">ompl::vamp::FlatVampMotionValidator::Block</a></div><div class="ttdeci">typename Robot::template ConfigurationBlock&lt; rake &gt; Block</div><div class="ttdoc">One row per joint and one lane per sample.</div><div class="ttdef"><b>Definition</b> <a href="#l00128">FlatVampMotionValidator.h:128</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_ad6dead78c84e854046e2ef5a32d3d62e"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ad6dead78c84e854046e2ef5a32d3d62e">ompl::vamp::FlatVampMotionValidator::env_</a></div><div class="ttdeci">const Environment &amp; env_</div><div class="ttdoc">The obstacles the robot has to avoid.</div><div class="ttdef"><b>Definition</b> <a href="#l00206">FlatVampMotionValidator.h:206</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotionValidator_html_ae5434e667edb2f72186fee505da22647"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotionValidator.html#ae5434e667edb2f72186fee505da22647">ompl::vamp::FlatVampMotionValidator::FlatVampMotionValidator</a></div><div class="ttdeci">FlatVampMotionValidator(const ob::SpaceInformationPtr &amp;si, const Environment &amp;env)</div><div class="ttdoc">Validate motions in the flat state space si plans in against env, which has to outlive this validator...</div><div class="ttdef"><b>Definition</b> <a href="#l00139">FlatVampMotionValidator.h:139</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotion_html_a5324532b85f86891577e1c67a1d49d99"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotion.html#a5324532b85f86891577e1c67a1d49d99">ompl::vamp::FlatVampMotion::Block</a></div><div class="ttdeci">::vamp::FloatVector&lt; rake, dimension &gt; Block</div><div class="ttdoc">One row per flat output dimension and one lane per sample.</div><div class="ttdef"><b>Definition</b> <a href="#l00035">FlatVampMotionValidator.h:35</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotion_html_a55e2f6d925d925435196e4f3daa7b4d6"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotion.html#a55e2f6d925d925435196e4f3daa7b4d6">ompl::vamp::FlatVampMotion::evaluate</a></div><div class="ttdeci">void evaluate(const Vector &amp;time, unsigned int level, Block &amp;out) const</div><div class="ttdoc">Write derivative level level of the flat output into out, with one lane per time in time,...</div><div class="ttdef"><b>Definition</b> <a href="#l00079">FlatVampMotionValidator.h:79</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotion_html_aaaf2c68d70989cedcdda8764f7b65d5b"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotion.html#aaaf2c68d70989cedcdda8764f7b65d5b">ompl::vamp::FlatVampMotion::FlatVampMotion</a></div><div class="ttdeci">FlatVampMotion(const ob::FlatMotion &amp;motion, unsigned int levels)</div><div class="ttdoc">Construct a flat VAMP motion from derivative levels 0 through levels minus one of motion.</div><div class="ttdef"><b>Definition</b> <a href="#l00038">FlatVampMotionValidator.h:38</a></div></div>
+<div class="ttc" id="aclassompl_1_1vamp_1_1FlatVampMotion_html_acbce6f4a592afb5f7e760b0acf037bfc"><div class="ttname"><a href="classompl_1_1vamp_1_1FlatVampMotion.html#acbce6f4a592afb5f7e760b0acf037bfc">ompl::vamp::FlatVampMotion::levels</a></div><div class="ttdeci">unsigned int levels() const</div><div class="ttdoc">The number of derivative levels this evaluates, counting the flat output itself.</div><div class="ttdef"><b>Definition</b> <a href="#l00069">FlatVampMotionValidator.h:69</a></div></div>
+<div class="ttc" id="anamespaceompl_1_1base_html"><div class="ttname"><a href="namespaceompl_1_1base.html">ompl::base</a></div><div class="ttdoc">This namespace contains sampling based planning routines shared by both planning under geometric cons...</div><div class="ttdef"><b>Definition</b> <a href="ConstrainedSpaceInformation_8h_source.html#l00054">ConstrainedSpaceInformation.h:55</a></div></div>
+<div class="ttc" id="anamespaceompl_1_1time_html"><div class="ttname"><a href="namespaceompl_1_1time.html">ompl::time</a></div><div class="ttdoc">Namespace containing time datatypes and time operations.</div><div class="ttdef"><b>Definition</b> <a href="Time_8h_source.html#l00049">Time.h:50</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div>
+<footer class="footer">
+  <div class="container">
+  <a href="http://www.kavrakilab.org">Kavraki Lab</a>  &bull;
+  <a href="https://www.cs.rice.edu">Department of Computer Science</a> &bull;
+  <a href="https://www.rice.edu">Rice University</a><br/>
+  Funded in part by the <a href="https://www.nsf.gov">National Science Foundation</a><br/>
+  Documentation generated by <a href="http://www.doxygen.org/index.html">doxygen</a> 1.18.0
+  </div>
+</footer>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-9156598-2', 'auto');
+  ga('send', 'pageview');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>

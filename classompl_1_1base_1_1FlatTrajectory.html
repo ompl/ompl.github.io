@@ -1,0 +1,490 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="light-mode">
+<head>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ompl: ompl::base::FlatTrajectory Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="ompl.css" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="ompl.css" rel="stylesheet">
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark">
+      <a class="navbar-brand" href="./index.html">OMPL</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="download.html">Download</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="docDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Documentation</a>
+            <div class="dropdown-menu" aria-labelledby="docDropdown">
+              <a class="dropdown-item" href="https://ompl.kavrakilab.org/OMPL_Primer.pdf">Primer</a>
+              <a class="dropdown-item" href="installation.html">Installation</a>
+              <a class="dropdown-item" href="tutorials.html">Tutorials</a>
+              <a class="dropdown-item" href="demos.html">Demos</a>
+              <a class="dropdown-item" href="python.html">Python Bindings</a>
+              <a class="dropdown-item" href="planners.html">Available Planners</a>
+              <a class="dropdown-item" href="plannerTerminationConditions.html">Planner Termination Conditions</a>
+              <a class="dropdown-item" href="benchmark.html">Benchmarking Planners</a>
+              <a class="dropdown-item" href="spaces.html">Available State Spaces</a>
+              <a class="dropdown-item" href="optimalPlanning.html">Optimal Planning</a>
+              <a class="dropdown-item" href="constrainedPlanning.html">Constrained Planning</a>
+              <a class="dropdown-item" href="multiLevelPlanning.html">Multilevel Planning</a>
+              <a class="dropdown-item" href="FAQ.html">FAQ</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">External links</div>
+              <a class="dropdown-item" href="http://moveit.ros.org">MoveIt</a>
+              <a class="dropdown-item" href="http://plannerarena.org">Planner Arena</a>
+              <a class="dropdown-item" href="https://www.youtube.com/watch?v=jWHYR5OYqjQ">ICRA 2026 Tutorial</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="integration.html">OMPL Integrations</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="codeDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Code</a>
+            <div class="dropdown-menu" aria-labelledby="codeDropdown">
+              <a class="dropdown-item" href="api_overview.html">API Overview</a>
+              <a class="dropdown-item" href="annotated.html">Classes</a>
+              <a class="dropdown-item" href="files.html">Files</a>
+              <a class="dropdown-item" href="styleGuide.html">Style Guide</a>
+              <a class="dropdown-item" href="https://github.com/ompl/ompl">OMPL on GitHub</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://github.com/ompl/ompl/issues">Issues</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+            <div class="dropdown-menu" aria-labelledby="communityDropdown">
+              <a class="dropdown-item" href="support.html">Get Support</a>
+              <a class="dropdown-item" href="developers.html">Developers/Contributors</a>
+              <a class="dropdown-item" href="contrib.html">Submit a Contribution</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About</a>
+            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <a class="dropdown-item" href="license.html">License</a>
+              <a class="dropdown-item" href="citations.html">Citations</a>
+              <a class="dropdown-item" href="acknowledgements.html">Acknowledgments</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://ompl.kavrakilab.org/blog.html">Blog</a></li>
+        </ul>
+                <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </div>
+    </nav>
+  <div class="container" role="main">
+    <div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespaceompl.html">ompl</a></li><li class="navelem"><a href="namespaceompl_1_1base.html">base</a></li><li class="navelem"><a href="classompl_1_1base_1_1FlatTrajectory.html">FlatTrajectory</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classompl_1_1base_1_1FlatTrajectory-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">ompl::base::FlatTrajectory Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>A sequence of polynomial curves joined end to end, parameterized by time.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="FlatTrajectory_8h_source.html">ompl/base/spaces/flat/FlatTrajectory.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a62d9873ba2479f5a4e8a957272eeb966" id="r_a62d9873ba2479f5a4e8a957272eeb966"><td class="memItemLeft"><a id="a62d9873ba2479f5a4e8a957272eeb966" name="a62d9873ba2479f5a4e8a957272eeb966"></a>
+&#160;</td><td class="memItemRight"><b>FlatTrajectory</b> ()=default</td></tr>
+<tr class="memdesc:a62d9873ba2479f5a4e8a957272eeb966"><td class="mdescLeft">&#160;</td><td class="mdescRight">An empty trajectory of no duration. <br /></td></tr>
+<tr class="memitem:a9e9bf378e3e61e85851784479a1c0d49" id="r_a9e9bf378e3e61e85851784479a1c0d49"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9e9bf378e3e61e85851784479a1c0d49">FlatTrajectory</a> (FlatStateSpacePtr space, const std::vector&lt; const <a class="el" href="classompl_1_1base_1_1State.html">State</a> * &gt; &amp;states)</td></tr>
+<tr class="memdesc:a9e9bf378e3e61e85851784479a1c0d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The trajectory steering through <em>states</em> in order, under <em>space</em>.  <br /></td></tr>
+<tr class="memitem:aa3baf498dc9ae35275d7fdd9c13eb53a" id="r_aa3baf498dc9ae35275d7fdd9c13eb53a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa3baf498dc9ae35275d7fdd9c13eb53a">FlatTrajectory</a> (const <a class="el" href="classompl_1_1geometric_1_1PathGeometric.html">geometric::PathGeometric</a> &amp;path)</td></tr>
+<tr class="memdesc:aa3baf498dc9ae35275d7fdd9c13eb53a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The trajectory steering through the states of <em>path</em>.  <br /></td></tr>
+<tr class="memitem:ac02cc7aa62e0a850904775572a3a82af" id="r_ac02cc7aa62e0a850904775572a3a82af"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac02cc7aa62e0a850904775572a3a82af">size</a> () const</td></tr>
+<tr class="memdesc:ac02cc7aa62e0a850904775572a3a82af"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of motions strung together.  <br /></td></tr>
+<tr class="memitem:abb0215309f6376485b224bf289bdcf35" id="r_abb0215309f6376485b224bf289bdcf35"><td class="memItemLeft">const std::vector&lt; <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abb0215309f6376485b224bf289bdcf35">motions</a> () const</td></tr>
+<tr class="memdesc:abb0215309f6376485b224bf289bdcf35"><td class="mdescLeft">&#160;</td><td class="mdescRight">The motions strung together.  <br /></td></tr>
+<tr class="memitem:ab4f38ba47a0612c3b49460ca2b3549f0" id="r_ab4f38ba47a0612c3b49460ca2b3549f0"><td class="memItemLeft">const <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab4f38ba47a0612c3b49460ca2b3549f0">motion</a> (std::size_t index) const</td></tr>
+<tr class="memdesc:ab4f38ba47a0612c3b49460ca2b3549f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motion <em>index</em>, counting from zero.  <br /></td></tr>
+<tr class="memitem:a4b968261798827cd6f56e65f71f45894" id="r_a4b968261798827cd6f56e65f71f45894"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4b968261798827cd6f56e65f71f45894">startTime</a> (std::size_t index) const</td></tr>
+<tr class="memdesc:a4b968261798827cd6f56e65f71f45894"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the time that the motion at <em>index</em> starts.  <br /></td></tr>
+<tr class="memitem:a701d4250851c96978db4e06fc425a423" id="r_a701d4250851c96978db4e06fc425a423"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a701d4250851c96978db4e06fc425a423">duration</a> () const</td></tr>
+<tr class="memdesc:a701d4250851c96978db4e06fc425a423"><td class="mdescLeft">&#160;</td><td class="mdescRight">The durations of every motion added up.  <br /></td></tr>
+<tr class="memitem:a40919b358bfacc85c4bbd9966552e07c" id="r_a40919b358bfacc85c4bbd9966552e07c"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#a40919b358bfacc85c4bbd9966552e07c">outputDimension</a> () const</td></tr>
+<tr class="memdesc:a40919b358bfacc85c4bbd9966552e07c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of flat output dimensions the trajectory moves through, which is zero for an empty trajectory.  <br /></td></tr>
+<tr class="memitem:a582bc33586bc8cf3e4c0b9fe75b77c71" id="r_a582bc33586bc8cf3e4c0b9fe75b77c71"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a582bc33586bc8cf3e4c0b9fe75b77c71">evaluate</a> (double t, unsigned int level, Eigen::Ref&lt; Eigen::VectorXd &gt; out) const</td></tr>
+<tr class="memdesc:a582bc33586bc8cf3e4c0b9fe75b77c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write derivative level <em>level</em> of the flat output at time <em>t</em> into <em>out</em>, which needs one entry per output dimension.  <br /></td></tr>
+<tr class="memitem:aff68015b76193ef33c88eff233ac02b3" id="r_aff68015b76193ef33c88eff233ac02b3"><td class="memItemLeft">Eigen::VectorXd&#160;</td><td class="memItemRight"><a class="el" href="#aff68015b76193ef33c88eff233ac02b3">evaluate</a> (double t) const</td></tr>
+<tr class="memdesc:aff68015b76193ef33c88eff233ac02b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level 0 of the flat output at time <em>t</em>.  <br /></td></tr>
+<tr class="memitem:a86d49fd8fb1b5ffffb8dfe5bea28eabd" id="r_a86d49fd8fb1b5ffffb8dfe5bea28eabd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a86d49fd8fb1b5ffffb8dfe5bea28eabd">toState</a> (double t, <a class="el" href="classompl_1_1base_1_1State.html">State</a> *state) const</td></tr>
+<tr class="memdesc:a86d49fd8fb1b5ffffb8dfe5bea28eabd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the flat state at time <em>t</em> into <em>state</em>, which the space of this trajectory has to have allocated.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A sequence of polynomial curves joined end to end, parameterized by time. </p>
+<p>The PathGeometric objects returned by geometric planners don't include the polynomial interpolations between states, so this class rebuilds the polynomial motions between consecutive states, giving a trajectory continuous in time.</p>
+<p>Time runs from zero through <a class="el" href="#a701d4250851c96978db4e06fc425a423" title="duration">duration</a> across the whole trajectory rather than restarting per segment, and <a class="el" href="#a582bc33586bc8cf3e4c0b9fe75b77c71" title="evaluate">evaluate</a> takes a time on that clock. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8h_source.html#l00061">61</a> of file <a class="el" href="FlatTrajectory_8h_source.html">FlatTrajectory.h</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9e9bf378e3e61e85851784479a1c0d49" name="a9e9bf378e3e61e85851784479a1c0d49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e9bf378e3e61e85851784479a1c0d49">&#9670;&#160;</a></span>FlatTrajectory() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ompl::base::FlatTrajectory::FlatTrajectory </td>
+          <td>(</td>
+          <td class="paramtype">FlatStateSpacePtr</td>          <td class="paramname"><span class="paramname"><em>space</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; const <a class="el" href="classompl_1_1base_1_1State.html">State</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>states</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The trajectory steering through <em>states</em> in order, under <em>space</em>. </p>
+<p>Consecutive states that are the same state at rest have no polynomial between them and contribute no motion, so the trajectory can come out shorter than the list it was built from. The first state gets read through <a class="el" href="classompl_1_1base_1_1FlatStateSpace.html#a6976b9446c6df61ac318bf6f036fab86" title="Write the flat state state carries into flatState, which comes out with one row per derivative level ...">ompl::base::FlatStateSpace::toFlatState</a>, so this throws wherever that does. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00067">67</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa3baf498dc9ae35275d7fdd9c13eb53a" name="aa3baf498dc9ae35275d7fdd9c13eb53a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3baf498dc9ae35275d7fdd9c13eb53a">&#9670;&#160;</a></span>FlatTrajectory() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ompl::base::FlatTrajectory::FlatTrajectory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classompl_1_1geometric_1_1PathGeometric.html">geometric::PathGeometric</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The trajectory steering through the states of <em>path</em>. </p>
+<p><em>path</em> has to run through an <a class="el" href="classompl_1_1base_1_1FlatStateSpace.html" title="A state space for planning with a differentially flat system.">ompl::base::FlatStateSpace</a>, and its first state gets read through <a class="el" href="classompl_1_1base_1_1FlatStateSpace.html#a6976b9446c6df61ac318bf6f036fab86" title="Write the flat state state carries into flatState, which comes out with one row per derivative level ...">ompl::base::FlatStateSpace::toFlatState</a>, so this throws wherever that does. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00109">109</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a701d4250851c96978db4e06fc425a423" name="a701d4250851c96978db4e06fc425a423"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a701d4250851c96978db4e06fc425a423">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ompl::base::FlatTrajectory::duration </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The durations of every motion added up. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00128">128</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aff68015b76193ef33c88eff233ac02b3" name="aff68015b76193ef33c88eff233ac02b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff68015b76193ef33c88eff233ac02b3">&#9670;&#160;</a></span>evaluate() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::VectorXd ompl::base::FlatTrajectory::evaluate </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Level 0 of the flat output at time <em>t</em>. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00162">162</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a582bc33586bc8cf3e4c0b9fe75b77c71" name="a582bc33586bc8cf3e4c0b9fe75b77c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a582bc33586bc8cf3e4c0b9fe75b77c71">&#9670;&#160;</a></span>evaluate() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ompl::base::FlatTrajectory::evaluate </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Eigen::Ref&lt; Eigen::VectorXd &gt;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write derivative level <em>level</em> of the flat output at time <em>t</em> into <em>out</em>, which needs one entry per output dimension. </p>
+<p>Level 0 starts from the values of the first flat output and adds up the coordinates each motion covers, so an angle keeps turning past a half turn rather than wrapping, and a controller tracking it sees no jump. Times outside zero through <a class="el" href="#a701d4250851c96978db4e06fc425a423" title="duration">duration</a> clamp to the nearer end. A trajectory with no motions, such as one built from a single state, writes zeros. This allocates nothing. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00147">147</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab4f38ba47a0612c3b49460ca2b3549f0" name="ab4f38ba47a0612c3b49460ca2b3549f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4f38ba47a0612c3b49460ca2b3549f0">&#9670;&#160;</a></span>motion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp; ompl::base::FlatTrajectory::motion </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Motion <em>index</em>, counting from zero. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00114">114</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abb0215309f6376485b224bf289bdcf35" name="abb0215309f6376485b224bf289bdcf35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb0215309f6376485b224bf289bdcf35">&#9670;&#160;</a></span>motions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &gt; &amp; ompl::base::FlatTrajectory::motions </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The motions strung together. </p>
+<p>Each one runs in the chart at the flat state it starts from, the way <a class="el" href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861" title="The motion from from to to, or nothing when both are the same state at rest and there&#39;s nothing to st...">ompl::base::FlatStateSpace::steer</a> builds it. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8h_source.html#l00094">94</a> of file <a class="el" href="FlatTrajectory_8h_source.html">FlatTrajectory.h</a>.</p>
+
+</div>
+</div>
+<a id="a40919b358bfacc85c4bbd9966552e07c" name="a40919b358bfacc85c4bbd9966552e07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40919b358bfacc85c4bbd9966552e07c">&#9670;&#160;</a></span>outputDimension()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int ompl::base::FlatTrajectory::outputDimension </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The number of flat output dimensions the trajectory moves through, which is zero for an empty trajectory. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00133">133</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac02cc7aa62e0a850904775572a3a82af" name="ac02cc7aa62e0a850904775572a3a82af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac02cc7aa62e0a850904775572a3a82af">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t ompl::base::FlatTrajectory::size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The number of motions strung together. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8h_source.html#l00084">84</a> of file <a class="el" href="FlatTrajectory_8h_source.html">FlatTrajectory.h</a>.</p>
+
+</div>
+</div>
+<a id="a4b968261798827cd6f56e65f71f45894" name="a4b968261798827cd6f56e65f71f45894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b968261798827cd6f56e65f71f45894">&#9670;&#160;</a></span>startTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ompl::base::FlatTrajectory::startTime </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate the time that the motion at <em>index</em> starts. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00121">121</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a86d49fd8fb1b5ffffb8dfe5bea28eabd" name="a86d49fd8fb1b5ffffb8dfe5bea28eabd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86d49fd8fb1b5ffffb8dfe5bea28eabd">&#9670;&#160;</a></span>toState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ompl::base::FlatTrajectory::toState </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classompl_1_1base_1_1State.html">State</a> *</td>          <td class="paramname"><span class="paramname"><em>state</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write the flat state at time <em>t</em> into <em>state</em>, which the space of this trajectory has to have allocated. </p>
+<p>The flat output goes through the chart of the space, so it lands inside the space the way the planner saw it. Times outside zero through <a class="el" href="#a701d4250851c96978db4e06fc425a423" title="duration">duration</a> clamp to the nearer end. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatTrajectory_8cpp_source.html#l00169">169</a> of file <a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>ompl/base/spaces/flat/<a class="el" href="FlatTrajectory_8h_source.html">FlatTrajectory.h</a></li>
+<li>ompl/base/spaces/flat/src/<a class="el" href="FlatTrajectory_8cpp_source.html">FlatTrajectory.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div>
+<footer class="footer">
+  <div class="container">
+  <a href="http://www.kavrakilab.org">Kavraki Lab</a>  &bull;
+  <a href="https://www.cs.rice.edu">Department of Computer Science</a> &bull;
+  <a href="https://www.rice.edu">Rice University</a><br/>
+  Funded in part by the <a href="https://www.nsf.gov">National Science Foundation</a><br/>
+  Documentation generated by <a href="http://www.doxygen.org/index.html">doxygen</a> 1.18.0
+  </div>
+</footer>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-9156598-2', 'auto');
+  ga('send', 'pageview');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>

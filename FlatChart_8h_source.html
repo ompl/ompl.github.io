@@ -1,0 +1,322 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="light-mode">
+<head>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ompl: ompl/base/spaces/flat/FlatChart.h Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="ompl.css" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="ompl.css" rel="stylesheet">
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark">
+      <a class="navbar-brand" href="./index.html">OMPL</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="download.html">Download</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="docDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Documentation</a>
+            <div class="dropdown-menu" aria-labelledby="docDropdown">
+              <a class="dropdown-item" href="https://ompl.kavrakilab.org/OMPL_Primer.pdf">Primer</a>
+              <a class="dropdown-item" href="installation.html">Installation</a>
+              <a class="dropdown-item" href="tutorials.html">Tutorials</a>
+              <a class="dropdown-item" href="demos.html">Demos</a>
+              <a class="dropdown-item" href="python.html">Python Bindings</a>
+              <a class="dropdown-item" href="planners.html">Available Planners</a>
+              <a class="dropdown-item" href="plannerTerminationConditions.html">Planner Termination Conditions</a>
+              <a class="dropdown-item" href="benchmark.html">Benchmarking Planners</a>
+              <a class="dropdown-item" href="spaces.html">Available State Spaces</a>
+              <a class="dropdown-item" href="optimalPlanning.html">Optimal Planning</a>
+              <a class="dropdown-item" href="constrainedPlanning.html">Constrained Planning</a>
+              <a class="dropdown-item" href="multiLevelPlanning.html">Multilevel Planning</a>
+              <a class="dropdown-item" href="FAQ.html">FAQ</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">External links</div>
+              <a class="dropdown-item" href="http://moveit.ros.org">MoveIt</a>
+              <a class="dropdown-item" href="http://plannerarena.org">Planner Arena</a>
+              <a class="dropdown-item" href="https://www.youtube.com/watch?v=jWHYR5OYqjQ">ICRA 2026 Tutorial</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="integration.html">OMPL Integrations</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="codeDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Code</a>
+            <div class="dropdown-menu" aria-labelledby="codeDropdown">
+              <a class="dropdown-item" href="api_overview.html">API Overview</a>
+              <a class="dropdown-item" href="annotated.html">Classes</a>
+              <a class="dropdown-item" href="files.html">Files</a>
+              <a class="dropdown-item" href="styleGuide.html">Style Guide</a>
+              <a class="dropdown-item" href="https://github.com/ompl/ompl">OMPL on GitHub</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://github.com/ompl/ompl/issues">Issues</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+            <div class="dropdown-menu" aria-labelledby="communityDropdown">
+              <a class="dropdown-item" href="support.html">Get Support</a>
+              <a class="dropdown-item" href="developers.html">Developers/Contributors</a>
+              <a class="dropdown-item" href="contrib.html">Submit a Contribution</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About</a>
+            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <a class="dropdown-item" href="license.html">License</a>
+              <a class="dropdown-item" href="citations.html">Citations</a>
+              <a class="dropdown-item" href="acknowledgements.html">Acknowledgments</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://ompl.kavrakilab.org/blog.html">Blog</a></li>
+        </ul>
+                <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </div>
+    </nav>
+  <div class="container" role="main">
+    <div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>ompl</b></li><li class="navelem"><b>base</b></li><li class="navelem"><b>spaces</b></li><li class="navelem"><b>flat</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">FlatChart.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*********************************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * Software License Agreement (BSD License)</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *  Copyright (c) 2026, Rice University</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *  All rights reserved.</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *  Redistribution and use in source and binary forms, with or without</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *  modification, are permitted provided that the following conditions</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *  are met:</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *   * Redistributions of source code must retain the above copyright</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *     notice, this list of conditions and the following disclaimer.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *   * Redistributions in binary form must reproduce the above</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *     copyright notice, this list of conditions and the following</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *     disclaimer in the documentation and/or other materials provided</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> *     with the distribution.</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> *   * Neither the name of the Rice University nor the names of its</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> *     contributors may be used to endorse or promote products derived</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> *     from this software without specific prior written permission.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> *  &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> *  FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *  COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> *  INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> *  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> *  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> *  CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> *  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> *  POSSIBILITY OF SUCH DAMAGE.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> *********************************************************************/</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">/* Author: Clayton W. Ramsey */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#ifndef OMPL_BASE_SPACES_FLAT_CHART_</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#define OMPL_BASE_SPACES_FLAT_CHART_</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &quot;ompl/base/StateSpace.h&quot;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#include &quot;ompl/util/ClassForward.h&quot;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &lt;Eigen/Core&gt;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceompl_1_1base.html">ompl::base</a></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    OMPL_CLASS_FORWARD(<a class="code hl_class" href="classompl_1_1base_1_1FlatChart.html">FlatChart</a>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="foldopen" id="foldopen00066" data-start="{" data-end="};">
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html">   66</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">   71</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimension) : <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#adee8971274da78e4731ffbd2caa2d0f2">dimension_</a>(dimension), <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#af1fae4eaeb68ce2d844f319724f969b9">periods_</a>(dimension, 0.)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        }</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keyword">virtual</span> <a class="code hl_class" href="classompl_1_1base_1_1FlatChart.html">~FlatChart</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#ae3399e92689cb5e61fa7bf871113abe6">   78</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ae3399e92689cb5e61fa7bf871113abe6">getDimension</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#adee8971274da78e4731ffbd2caa2d0f2">dimension_</a>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#a7e2b943963c6c40d00fd1399c1751060">   89</a></span>        <span class="keyword">const</span> std::vector&lt;double&gt; &amp;<a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#a7e2b943963c6c40d00fd1399c1751060">getPeriods</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#af1fae4eaeb68ce2d844f319724f969b9">periods_</a>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#aeba1c3f595e0ae15545693998aae3645">   99</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#aeba1c3f595e0ae15545693998aae3645">difference</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, Eigen::Ref&lt;Eigen::VectorXd&gt; out) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#a0635fc58e32e5abac703b178f1da13ef">  105</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#a0635fc58e32e5abac703b178f1da13ef">advance</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> Eigen::Ref&lt;const Eigen::VectorXd&gt; &amp;delta, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *out) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#adee8971274da78e4731ffbd2caa2d0f2">  109</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#adee8971274da78e4731ffbd2caa2d0f2">dimension_</a>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatChart.html#af1fae4eaeb68ce2d844f319724f969b9">  112</a></span>        std::vector&lt;double&gt; <a class="code hl_variable" href="classompl_1_1base_1_1FlatChart.html#af1fae4eaeb68ce2d844f319724f969b9">periods_</a>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    };</div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="};">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1RealVectorFlatChart.html">  117</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1base_1_1RealVectorFlatChart.html#a8e007a912b16c3e28ed7388fd31d21a1">RealVectorFlatChart</a> : <span class="keyword">public</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1RealVectorFlatChart.html#a8e007a912b16c3e28ed7388fd31d21a1">  121</a></span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classompl_1_1base_1_1RealVectorFlatChart.html#a8e007a912b16c3e28ed7388fd31d21a1">RealVectorFlatChart</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimension) : <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a>(dimension)</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        }</div>
+</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1RealVectorFlatChart.html#ab40044cd4228d55db5d68e9a4fb096f2">difference</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, Eigen::Ref&lt;Eigen::VectorXd&gt; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1RealVectorFlatChart.html#a5ef6ffde757cc286bc785fa1da534602">advance</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> Eigen::Ref&lt;const Eigen::VectorXd&gt; &amp;delta, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    };</div>
+</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="foldopen" id="foldopen00135" data-start="{" data-end="};">
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1SO2FlatChart.html">  135</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1base_1_1SO2FlatChart.html#adc512e39621d81ee01ca5a81d1a4ed94">SO2FlatChart</a> : <span class="keyword">public</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <a class="code hl_function" href="classompl_1_1base_1_1SO2FlatChart.html#adc512e39621d81ee01ca5a81d1a4ed94">SO2FlatChart</a>();</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1SO2FlatChart.html#af433af52b685eb7b2268e5cc94d0a6e0">difference</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, Eigen::Ref&lt;Eigen::VectorXd&gt; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1SO2FlatChart.html#aa25f36719b30db377b20bdbb79bce372">advance</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> Eigen::Ref&lt;const Eigen::VectorXd&gt; &amp;delta, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    };</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="foldopen" id="foldopen00150" data-start="{" data-end="};">
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1CompoundFlatChart.html">  150</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1base_1_1CompoundFlatChart.html#ab013c656efed26609092919d366ae489">CompoundFlatChart</a> : <span class="keyword">public</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">FlatChart</a></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keyword">explicit</span> <a class="code hl_function" href="classompl_1_1base_1_1CompoundFlatChart.html#ab013c656efed26609092919d366ae489">CompoundFlatChart</a>(std::vector&lt;FlatChartPtr&gt; components);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1CompoundFlatChart.html#a9ed918312f79e3f8d44fbc5ff153d39b">  158</a></span>        <span class="keyword">const</span> std::vector&lt;FlatChartPtr&gt; &amp;<a class="code hl_function" href="classompl_1_1base_1_1CompoundFlatChart.html#a9ed918312f79e3f8d44fbc5ff153d39b">getComponents</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keywordflow">return</span> components_;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        }</div>
+</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1CompoundFlatChart.html#a94742d51731df04b4fbd35c44ad39853">difference</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, Eigen::Ref&lt;Eigen::VectorXd&gt; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1CompoundFlatChart.html#abcf627f2685f08990a27acd059afe285">advance</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> Eigen::Ref&lt;const Eigen::VectorXd&gt; &amp;delta, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *out) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        std::vector&lt;FlatChartPtr&gt; components_;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        std::vector&lt;Eigen::Index&gt; offsets_;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    };</div>
+</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    FlatChartPtr <a class="code hl_function" href="namespaceompl_1_1base.html#ab162e24385d03a2f46b670e3c7e6d216">allocFlatChart</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;space);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}  <span class="comment">// namespace ompl::base</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundFlatChart_html_a94742d51731df04b4fbd35c44ad39853"><div class="ttname"><a href="classompl_1_1base_1_1CompoundFlatChart.html#a94742d51731df04b4fbd35c44ad39853">ompl::base::CompoundFlatChart::difference</a></div><div class="ttdeci">void difference(const State *from, const State *to, Eigen::Ref&lt; Eigen::VectorXd &gt; out) const override</div><div class="ttdoc">Write the coordinates of to in the chart at from into out, which needs one entry per coordinate.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00121">FlatChart.cpp:121</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundFlatChart_html_a9ed918312f79e3f8d44fbc5ff153d39b"><div class="ttname"><a href="classompl_1_1base_1_1CompoundFlatChart.html#a9ed918312f79e3f8d44fbc5ff153d39b">ompl::base::CompoundFlatChart::getComponents</a></div><div class="ttdeci">const std::vector&lt; FlatChartPtr &gt; &amp; getComponents() const</div><div class="ttdoc">The chart for each component, in component order.</div><div class="ttdef"><b>Definition</b> <a href="#l00158">FlatChart.h:158</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundFlatChart_html_ab013c656efed26609092919d366ae489"><div class="ttname"><a href="classompl_1_1base_1_1CompoundFlatChart.html#ab013c656efed26609092919d366ae489">ompl::base::CompoundFlatChart::CompoundFlatChart</a></div><div class="ttdeci">CompoundFlatChart(std::vector&lt; FlatChartPtr &gt; components)</div><div class="ttdoc">Construct a chart stacking components, holding one chart for each component of the compound in compon...</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00107">FlatChart.cpp:107</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundFlatChart_html_abcf627f2685f08990a27acd059afe285"><div class="ttname"><a href="classompl_1_1base_1_1CompoundFlatChart.html#abcf627f2685f08990a27acd059afe285">ompl::base::CompoundFlatChart::advance</a></div><div class="ttdeci">void advance(const State *from, const Eigen::Ref&lt; const Eigen::VectorXd &gt; &amp;delta, State *out) const override</div><div class="ttdoc">Write the state sitting at coordinates delta in the chart at from into out.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00130">FlatChart.cpp:130</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html">ompl::base::FlatChart</a></div><div class="ttdoc">Vector coordinates around a point of a flat output space, used for computing motions between states.</div><div class="ttdef"><b>Definition</b> <a href="#l00066">FlatChart.h:67</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_a0635fc58e32e5abac703b178f1da13ef"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#a0635fc58e32e5abac703b178f1da13ef">ompl::base::FlatChart::advance</a></div><div class="ttdeci">virtual void advance(const State *from, const Eigen::Ref&lt; const Eigen::VectorXd &gt; &amp;delta, State *out) const =0</div><div class="ttdoc">Write the state sitting at coordinates delta in the chart at from into out.</div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_a7e2b943963c6c40d00fd1399c1751060"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#a7e2b943963c6c40d00fd1399c1751060">ompl::base::FlatChart::getPeriods</a></div><div class="ttdeci">const std::vector&lt; double &gt; &amp; getPeriods() const</div><div class="ttdoc">The period of each coordinate, which is zero for a coordinate that doesn&#39;t wrap.</div><div class="ttdef"><b>Definition</b> <a href="#l00089">FlatChart.h:89</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_ab29620262b14ab13a7d30e1839b7ca29"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#ab29620262b14ab13a7d30e1839b7ca29">ompl::base::FlatChart::FlatChart</a></div><div class="ttdeci">FlatChart(unsigned int dimension)</div><div class="ttdoc">Construct a chart laying dimension coordinates over the flat output space, none of which wrap.</div><div class="ttdef"><b>Definition</b> <a href="#l00071">FlatChart.h:71</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_adee8971274da78e4731ffbd2caa2d0f2"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#adee8971274da78e4731ffbd2caa2d0f2">ompl::base::FlatChart::dimension_</a></div><div class="ttdeci">unsigned int dimension_</div><div class="ttdoc">The dimension of the chart.</div><div class="ttdef"><b>Definition</b> <a href="#l00109">FlatChart.h:109</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_ae3399e92689cb5e61fa7bf871113abe6"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#ae3399e92689cb5e61fa7bf871113abe6">ompl::base::FlatChart::getDimension</a></div><div class="ttdeci">unsigned int getDimension() const</div><div class="ttdoc">The number of coordinates the chart lays over the flat output space.</div><div class="ttdef"><b>Definition</b> <a href="#l00078">FlatChart.h:78</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_aeba1c3f595e0ae15545693998aae3645"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#aeba1c3f595e0ae15545693998aae3645">ompl::base::FlatChart::difference</a></div><div class="ttdeci">virtual void difference(const State *from, const State *to, Eigen::Ref&lt; Eigen::VectorXd &gt; out) const =0</div><div class="ttdoc">Write the coordinates of to in the chart at from into out, which needs one entry per coordinate.</div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatChart_html_af1fae4eaeb68ce2d844f319724f969b9"><div class="ttname"><a href="classompl_1_1base_1_1FlatChart.html#af1fae4eaeb68ce2d844f319724f969b9">ompl::base::FlatChart::periods_</a></div><div class="ttdeci">std::vector&lt; double &gt; periods_</div><div class="ttdoc">The period of each coordinate, which is zero for a coordinate that doesn&#39;t wrap.</div><div class="ttdef"><b>Definition</b> <a href="#l00112">FlatChart.h:112</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorFlatChart_html_a5ef6ffde757cc286bc785fa1da534602"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorFlatChart.html#a5ef6ffde757cc286bc785fa1da534602">ompl::base::RealVectorFlatChart::advance</a></div><div class="ttdeci">void advance(const State *from, const Eigen::Ref&lt; const Eigen::VectorXd &gt; &amp;delta, State *out) const override</div><div class="ttdoc">Write the state sitting at coordinates delta in the chart at from into out.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00059">FlatChart.cpp:59</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorFlatChart_html_a8e007a912b16c3e28ed7388fd31d21a1"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorFlatChart.html#a8e007a912b16c3e28ed7388fd31d21a1">ompl::base::RealVectorFlatChart::RealVectorFlatChart</a></div><div class="ttdeci">RealVectorFlatChart(unsigned int dimension)</div><div class="ttdoc">Construct a chart over a space of dimension dimensions.</div><div class="ttdef"><b>Definition</b> <a href="#l00121">FlatChart.h:121</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorFlatChart_html_ab40044cd4228d55db5d68e9a4fb096f2"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorFlatChart.html#ab40044cd4228d55db5d68e9a4fb096f2">ompl::base::RealVectorFlatChart::difference</a></div><div class="ttdeci">void difference(const State *from, const State *to, Eigen::Ref&lt; Eigen::VectorXd &gt; out) const override</div><div class="ttdoc">Write the coordinates of to in the chart at from into out, which needs one entry per coordinate.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00050">FlatChart.cpp:50</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SO2FlatChart_html_aa25f36719b30db377b20bdbb79bce372"><div class="ttname"><a href="classompl_1_1base_1_1SO2FlatChart.html#aa25f36719b30db377b20bdbb79bce372">ompl::base::SO2FlatChart::advance</a></div><div class="ttdeci">void advance(const State *from, const Eigen::Ref&lt; const Eigen::VectorXd &gt; &amp;delta, State *out) const override</div><div class="ttdoc">Write the state sitting at coordinates delta in the chart at from into out.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00087">FlatChart.cpp:87</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SO2FlatChart_html_adc512e39621d81ee01ca5a81d1a4ed94"><div class="ttname"><a href="classompl_1_1base_1_1SO2FlatChart.html#adc512e39621d81ee01ca5a81d1a4ed94">ompl::base::SO2FlatChart::SO2FlatChart</a></div><div class="ttdeci">SO2FlatChart()</div><div class="ttdoc">Construct the chart, whose one coordinate wraps every full turn.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00069">FlatChart.cpp:69</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1SO2FlatChart_html_af433af52b685eb7b2268e5cc94d0a6e0"><div class="ttname"><a href="classompl_1_1base_1_1SO2FlatChart.html#af433af52b685eb7b2268e5cc94d0a6e0">ompl::base::SO2FlatChart::difference</a></div><div class="ttdeci">void difference(const State *from, const State *to, Eigen::Ref&lt; Eigen::VectorXd &gt; out) const override</div><div class="ttdoc">Write the signed angle turned from from to to the short way round, which lies from minus pi up to pi,...</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00074">FlatChart.cpp:74</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1StateSpacePtr_html"><div class="ttname"><a href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a></div><div class="ttdoc">A shared pointer wrapper for ompl::base::StateSpace.</div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1State_html"><div class="ttname"><a href="classompl_1_1base_1_1State.html">ompl::base::State</a></div><div class="ttdoc">Definition of an abstract state.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00049">State.h:50</a></div></div>
+<div class="ttc" id="anamespaceompl_1_1base_html"><div class="ttname"><a href="namespaceompl_1_1base.html">ompl::base</a></div><div class="ttdoc">This namespace contains sampling based planning routines shared by both planning under geometric cons...</div><div class="ttdef"><b>Definition</b> <a href="ConstrainedSpaceInformation_8h_source.html#l00054">ConstrainedSpaceInformation.h:55</a></div></div>
+<div class="ttc" id="anamespaceompl_1_1base_html_ab162e24385d03a2f46b670e3c7e6d216"><div class="ttname"><a href="namespaceompl_1_1base.html#ab162e24385d03a2f46b670e3c7e6d216">ompl::base::allocFlatChart</a></div><div class="ttdeci">FlatChartPtr allocFlatChart(const StateSpacePtr &amp;space)</div><div class="ttdoc">Build the chart over space.</div><div class="ttdef"><b>Definition</b> <a href="FlatChart_8cpp_source.html#l00139">FlatChart.cpp:139</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div>
+<footer class="footer">
+  <div class="container">
+  <a href="http://www.kavrakilab.org">Kavraki Lab</a>  &bull;
+  <a href="https://www.cs.rice.edu">Department of Computer Science</a> &bull;
+  <a href="https://www.rice.edu">Rice University</a><br/>
+  Funded in part by the <a href="https://www.nsf.gov">National Science Foundation</a><br/>
+  Documentation generated by <a href="http://www.doxygen.org/index.html">doxygen</a> 1.18.0
+  </div>
+</footer>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-9156598-2', 'auto');
+  ga('send', 'pageview');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>

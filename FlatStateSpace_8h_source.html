@@ -1,0 +1,488 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="light-mode">
+<head>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ompl: ompl/base/spaces/flat/FlatStateSpace.h Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="ompl.css" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="ompl.css" rel="stylesheet">
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark">
+      <a class="navbar-brand" href="./index.html">OMPL</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="download.html">Download</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="docDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Documentation</a>
+            <div class="dropdown-menu" aria-labelledby="docDropdown">
+              <a class="dropdown-item" href="https://ompl.kavrakilab.org/OMPL_Primer.pdf">Primer</a>
+              <a class="dropdown-item" href="installation.html">Installation</a>
+              <a class="dropdown-item" href="tutorials.html">Tutorials</a>
+              <a class="dropdown-item" href="demos.html">Demos</a>
+              <a class="dropdown-item" href="python.html">Python Bindings</a>
+              <a class="dropdown-item" href="planners.html">Available Planners</a>
+              <a class="dropdown-item" href="plannerTerminationConditions.html">Planner Termination Conditions</a>
+              <a class="dropdown-item" href="benchmark.html">Benchmarking Planners</a>
+              <a class="dropdown-item" href="spaces.html">Available State Spaces</a>
+              <a class="dropdown-item" href="optimalPlanning.html">Optimal Planning</a>
+              <a class="dropdown-item" href="constrainedPlanning.html">Constrained Planning</a>
+              <a class="dropdown-item" href="multiLevelPlanning.html">Multilevel Planning</a>
+              <a class="dropdown-item" href="FAQ.html">FAQ</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">External links</div>
+              <a class="dropdown-item" href="http://moveit.ros.org">MoveIt</a>
+              <a class="dropdown-item" href="http://plannerarena.org">Planner Arena</a>
+              <a class="dropdown-item" href="https://www.youtube.com/watch?v=jWHYR5OYqjQ">ICRA 2026 Tutorial</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="integration.html">OMPL Integrations</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="codeDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Code</a>
+            <div class="dropdown-menu" aria-labelledby="codeDropdown">
+              <a class="dropdown-item" href="api_overview.html">API Overview</a>
+              <a class="dropdown-item" href="annotated.html">Classes</a>
+              <a class="dropdown-item" href="files.html">Files</a>
+              <a class="dropdown-item" href="styleGuide.html">Style Guide</a>
+              <a class="dropdown-item" href="https://github.com/ompl/ompl">OMPL on GitHub</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://github.com/ompl/ompl/issues">Issues</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+            <div class="dropdown-menu" aria-labelledby="communityDropdown">
+              <a class="dropdown-item" href="support.html">Get Support</a>
+              <a class="dropdown-item" href="developers.html">Developers/Contributors</a>
+              <a class="dropdown-item" href="contrib.html">Submit a Contribution</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About</a>
+            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <a class="dropdown-item" href="license.html">License</a>
+              <a class="dropdown-item" href="citations.html">Citations</a>
+              <a class="dropdown-item" href="acknowledgements.html">Acknowledgments</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://ompl.kavrakilab.org/blog.html">Blog</a></li>
+        </ul>
+                <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </div>
+    </nav>
+  <div class="container" role="main">
+    <div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>ompl</b></li><li class="navelem"><b>base</b></li><li class="navelem"><b>spaces</b></li><li class="navelem"><b>flat</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">FlatStateSpace.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*********************************************************************</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * Software License Agreement (BSD License)</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> *  Copyright (c) 2026, Rice University</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *  All rights reserved.</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> *  Redistribution and use in source and binary forms, with or without</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> *  modification, are permitted provided that the following conditions</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *  are met:</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *   * Redistributions of source code must retain the above copyright</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> *     notice, this list of conditions and the following disclaimer.</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> *   * Redistributions in binary form must reproduce the above</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> *     copyright notice, this list of conditions and the following</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> *     disclaimer in the documentation and/or other materials provided</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> *     with the distribution.</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> *   * Neither the name of the Rice University nor the names of its</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> *     contributors may be used to endorse or promote products derived</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> *     from this software without specific prior written permission.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> *  &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> *  FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *  COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> *  INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> *  BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> *  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> *  CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> *  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> *  POSSIBILITY OF SUCH DAMAGE.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> *********************************************************************/</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">/* Author: Clayton W. Ramsey */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#ifndef OMPL_BASE_SPACES_FLAT_STATE_SPACE_</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#define OMPL_BASE_SPACES_FLAT_STATE_SPACE_</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &quot;ompl/base/StateSpace.h&quot;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#include &quot;ompl/base/spaces/flat/FlatChart.h&quot;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &quot;ompl/base/spaces/flat/FlatMotion.h&quot;</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#include &quot;ompl/base/spaces/RealVectorStateSpace.h&quot;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceompl_1_1base.html">ompl::base</a></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">class </span><a class="code hl_class" href="classompl_1_1base_1_1Planner.html">Planner</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    OMPL_CLASS_FORWARD(<a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace.html">FlatStateSpace</a>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="};">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html">   86</a></span>    <span class="keyword">class </span><a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#afaf3f7bc481473d4d26133b1453fe99d">FlatStateSpace</a> : <span class="keyword">public</span> <a class="code hl_function" href="classompl_1_1base_1_1CompoundStateSpace.html#a2dcbcf1fac267248ea6ed756494414c8">CompoundStateSpace</a></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="};">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html">   90</a></span>        <span class="keyword">class </span><a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html">StateType</a> : <span class="keyword">public</span> <a class="code hl_typedef" href="classompl_1_1base_1_1CompoundStateSpace.html#a1edbb5159328ff529b9c4e1a2e569247">CompoundStateSpace::StateType</a></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#aa9e6140270e413372dba83d13c2d1ba1">   94</a></span>            State *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#aa9e6140270e413372dba83d13c2d1ba1">output</a>()</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundState.html#acbfb1f1ff3d5eb2315f47c13fc79a86e">components</a>[0];</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            }</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#ae08522c72a7a92e9e9676d257eaa4a5a">  100</a></span>            <span class="keyword">const</span> State *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#ae08522c72a7a92e9e9676d257eaa4a5a">output</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span><span class="keyword">            </span>{</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundState.html#acbfb1f1ff3d5eb2315f47c13fc79a86e">components</a>[0];</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            }</div>
+</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="foldopen" id="foldopen00108" data-start="{" data-end="}">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a38161b1733ebfcba16ff04362b7358e6">  108</a></span>            <a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace_1_1StateType.html">RealVectorStateSpace::StateType</a> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a38161b1733ebfcba16ff04362b7358e6">derivative</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level)</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundState.html#acbfb1f1ff3d5eb2315f47c13fc79a86e">components</a>[level]-&gt;<a class="code hl_function" href="classompl_1_1base_1_1State.html#af1b51b919c418c1625ed42a3c36f2be2">as</a>&lt;<a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace_1_1StateType.html">RealVectorStateSpace::StateType</a>&gt;();</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            }</div>
+</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a5f4484aecbf5370b8ea3288ae401349b">  116</a></span>            <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace_1_1StateType.html">RealVectorStateSpace::StateType</a> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a5f4484aecbf5370b8ea3288ae401349b">derivative</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">            </span>{</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundState.html#acbfb1f1ff3d5eb2315f47c13fc79a86e">components</a>[level]-&gt;<a class="code hl_function" href="classompl_1_1base_1_1State.html#af1b51b919c418c1625ed42a3c36f2be2">as</a>&lt;<a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace_1_1StateType.html">RealVectorStateSpace::StateType</a>&gt;();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            }</div>
+</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        };</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="};">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">  127</a></span>        <span class="keyword">enum</span> <a class="code hl_enumeration" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">DistanceType</a></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">  135</a></span>            <a class="code hl_enumvalue" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">FLAT_STATE_METRIC</a>,</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a440aa9a38a250e438df22892db3949d7">  145</a></span>            <a class="code hl_enumvalue" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a440aa9a38a250e438df22892db3949d7">TRAJECTORY_COST</a></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        };</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#afaf3f7bc481473d4d26133b1453fe99d">FlatStateSpace</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;output, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> order, FlatChartPtr chart = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#afaf3f7bc481473d4d26133b1453fe99d">FlatStateSpace</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;output, <span class="keyword">const</span> std::vector&lt;StateSpacePtr&gt; &amp;derivatives,</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>                       FlatChartPtr chart = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <a class="code hl_class" href="classompl_1_1base_1_1FlatStateSpace.html">~FlatStateSpace</a>() <span class="keyword">override</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">  180</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">getOrder</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundStateSpace.html#a8c53501d4730a16782ad9619e8423d15">componentCount_</a>;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        }</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="foldopen" id="foldopen00186" data-start="{" data-end="}">
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ab70d5449cf5f23915639f608c6f0cfb6">  186</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ab70d5449cf5f23915639f608c6f0cfb6">getOutputDimension</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a76b38a2052b856d4b61d942019430293">outputDimension_</a>;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        }</div>
+</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">  192</a></span>        <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">getOutputSpace</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundStateSpace.html#ae5f43ed0a30998604b18f50b007455b4">components_</a>[0];</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        }</div>
+</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span></div>
+<div class="foldopen" id="foldopen00198" data-start="{" data-end="}">
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a564b9274998f3a669dd38015df9b19cf">  198</a></span>        <span class="keyword">const</span> FlatChartPtr &amp;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a564b9274998f3a669dd38015df9b19cf">getChart</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a4dd5dbf34b6a6fabad3d7fcbe6bf0265">chart_</a>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        }</div>
+</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="foldopen" id="foldopen00205" data-start="{" data-end="}">
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a988aa70ddee2507f2fb1121fcafe54e6">  205</a></span>        <a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace.html">RealVectorStateSpace</a> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a988aa70ddee2507f2fb1121fcafe54e6">getDerivativeSpace</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1CompoundStateSpace.html#ae5f43ed0a30998604b18f50b007455b4">components_</a>[level]-&gt;as&lt;<a class="code hl_class" href="classompl_1_1base_1_1RealVectorStateSpace.html">RealVectorStateSpace</a>&gt;();</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        }</div>
+</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ae08102d1a4c0142666825d80ee910c7c">setDerivativeBound</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> level, <span class="keywordtype">double</span> bound);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span></div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ade62e65032ac8c6bbda68f22672110e6">  219</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ade62e65032ac8c6bbda68f22672110e6">setRho</a>(<span class="keywordtype">double</span> rho)</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        {</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">steering_</a>.<a class="code hl_function" href="classompl_1_1base_1_1FlatSteering.html#aee86ed623383396aac00fbb388f26ada">setRho</a>(rho);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        }</div>
+</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span></div>
+<div class="foldopen" id="foldopen00225" data-start="{" data-end="}">
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a3814e9113d881882fb024da0e7b683e5">  225</a></span>        <span class="keywordtype">double</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a3814e9113d881882fb024da0e7b683e5">getRho</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">steering_</a>.<a class="code hl_function" href="classompl_1_1base_1_1FlatSteering.html#ab9c0b1c2cfd8ad43a0c666a2c3d01827">getRho</a>();</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        }</div>
+</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
+<div class="foldopen" id="foldopen00231" data-start="{" data-end="}">
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a303163f747cd1339872dcb24d7b96eeb">  231</a></span>        <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1MinimumEffortSteering.html">MinimumEffortSteering</a> &amp;<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a303163f747cd1339872dcb24d7b96eeb">getSteering</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">steering_</a>;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        }</div>
+</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span></div>
+<div class="foldopen" id="foldopen00241" data-start="{" data-end="}">
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ab1c1067de126bfa3a6032cd15b1d9f17">  241</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ab1c1067de126bfa3a6032cd15b1d9f17">setDistanceType</a>(<a class="code hl_enumeration" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">DistanceType</a> type)</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">distanceType_</a> = type;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        }</div>
+</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="foldopen" id="foldopen00247" data-start="{" data-end="}">
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a62aa6bd136b14ce209e6b506a2ad5553">  247</a></span>        <a class="code hl_enumeration" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">DistanceType</a> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a62aa6bd136b14ce209e6b506a2ad5553">getDistanceType</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">distanceType_</a>;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        }</div>
+</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordtype">double</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#aa801096666d50f9ac1dbe0eb0f556d3b">steeringCost</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keyword">virtual</span> std::optional&lt;FlatMotion&gt; <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861">steer</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a6976b9446c6df61ac318bf6f036fab86">toFlatState</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state, Eigen::Ref&lt;Eigen::MatrixXd&gt; flatState) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#af886665d91ef9db47cec77c35db87ea4">fromFlatState</a>(<span class="keyword">const</span> Eigen::Ref&lt;const Eigen::MatrixXd&gt; &amp;flatState, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">interpolate</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, <span class="keywordtype">double</span> t, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span></div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <span class="keywordtype">double</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ac9fd37b02b9d190578f59a7d8d51e51a">stepFraction</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, <span class="keywordtype">double</span> range) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">interpolate</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to, <span class="keywordtype">double</span> t, <span class="keywordtype">bool</span> &amp;firstTime,</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>                         std::optional&lt;FlatMotion&gt; &amp;motion, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">interpolate</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp;motion, <span class="keywordtype">double</span> t, <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a97067fb3f1491e23c56cf53470fa4ef3">validSegmentCount</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state1, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state2) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a97067fb3f1491e23c56cf53470fa4ef3">validSegmentCount</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp;motion) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <span class="keywordtype">double</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a28009a210ecb2c969f5813f622df9c99">distance</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state1, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state2) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span></div>
+<div class="foldopen" id="foldopen00332" data-start="{" data-end="}">
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ab12fa6e60e16a910014984d73b9d16ba">  332</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ab12fa6e60e16a910014984d73b9d16ba">isMetricSpace</a>()<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">distanceType_</a> == <a class="code hl_enumvalue" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">FLAT_STATE_METRIC</a> &amp;&amp; <a class="code hl_function" href="classompl_1_1base_1_1CompoundStateSpace.html#a36dbd25ce75aaee3b053b176c1892e22">CompoundStateSpace::isMetricSpace</a>();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        }</div>
+</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span></div>
+<div class="foldopen" id="foldopen00338" data-start="{" data-end="}">
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ac506b7c1baf7ab9562411797998a4744">  338</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ac506b7c1baf7ab9562411797998a4744">hasSymmetricDistance</a>()<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">distanceType_</a> == <a class="code hl_enumvalue" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">FLAT_STATE_METRIC</a> &amp;&amp; <a class="code hl_function" href="classompl_1_1base_1_1StateSpace.html#a117467017c37377ed1a59056a8082a1b">CompoundStateSpace::hasSymmetricDistance</a>();</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        }</div>
+</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span></div>
+<div class="foldopen" id="foldopen00344" data-start="{" data-end="}">
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a111879c5670a4f5b3a5129463f01aa5c">  344</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a111879c5670a4f5b3a5129463f01aa5c">hasSymmetricInterpolate</a>()<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="keyword">        </span>{</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        }</div>
+</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a98c0e5f8ae61f0923c30a4b2de33ad6a">sanityChecks</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keyword">using </span><a class="code hl_function" href="classompl_1_1base_1_1StateSpace.html#a105bac649945b8de692a4d4ad3892860">CompoundStateSpace::sanityChecks</a>;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span></div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a90ef93b2c55539fde5a3e307f348599c">checkPlanner</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1Planner.html">Planner</a> *planner) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ae9689fd0f78c87fec47feb70587f369b">registerProjections</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="keywordtype">void</span> setup() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a87fda70820d2e6011147a24dd84ebd07">allocState</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span> </div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a688380c0157828a418a36de2e2010244">declareParams</a>();</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span></div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ab041e642078e2f55be9c99e876b0202a">checkOutput</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;output, <span class="keyword">const</span> FlatChartPtr &amp;chart);</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span></div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a65fad060d4b13190eef9910133413e01">checkDerivative</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a> &amp;derivative, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        <span class="keywordtype">double</span> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a257cce21c0bde5ef3b877baac01078c1">outputValue</a>(<a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> *<a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a257cce21c0bde5ef3b877baac01078c1">outputValue</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *state, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> index) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span></div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#ac53dc8e1ace1013499a78330eee26a10">setDefaultWeights</a>();</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>        std::optional&lt;MinimumEffortSteering::OptimalDuration&gt; <a class="code hl_function" href="classompl_1_1base_1_1FlatStateSpace.html#a08b357e43806571879720ba0d1e4feff">optimalEdge</a>(<span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *from, <span class="keyword">const</span> <a class="code hl_class" href="classompl_1_1base_1_1State.html">State</a> *to,</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>                                                                          Eigen::Ref&lt;Eigen::MatrixXd&gt; initial,</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>                                                                          Eigen::Ref&lt;Eigen::MatrixXd&gt; terminal) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span></div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">  412</a></span>        <a class="code hl_class" href="classompl_1_1base_1_1MinimumEffortSteering.html">MinimumEffortSteering</a> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">steering_</a>;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span></div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a4dd5dbf34b6a6fabad3d7fcbe6bf0265">  415</a></span>        FlatChartPtr <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a4dd5dbf34b6a6fabad3d7fcbe6bf0265">chart_</a>;</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">  418</a></span>        <a class="code hl_enumeration" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">DistanceType</a> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">distanceType_</a>{<a class="code hl_enumvalue" href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">FLAT_STATE_METRIC</a>};</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#a76b38a2052b856d4b61d942019430293">  421</a></span>        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#a76b38a2052b856d4b61d942019430293">outputDimension_</a>;</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span></div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno"><a class="line" href="classompl_1_1base_1_1FlatStateSpace.html#ab7218820cadba382f292fa11688bd2bf">  425</a></span>        std::vector&lt;double&gt; <a class="code hl_variable" href="classompl_1_1base_1_1FlatStateSpace.html#ab7218820cadba382f292fa11688bd2bf">defaultWeights_</a>;</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    };</div>
+</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>}  <span class="comment">// namespace ompl::base</span></div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundStateSpace_html_a1edbb5159328ff529b9c4e1a2e569247"><div class="ttname"><a href="classompl_1_1base_1_1CompoundStateSpace.html#a1edbb5159328ff529b9c4e1a2e569247">ompl::base::CompoundStateSpace::StateType</a></div><div class="ttdeci">ompl::base::CompoundState StateType</div><div class="ttdoc">Define the type of state allocated by this state space.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8h_source.html#l00605">StateSpace.h:605</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundStateSpace_html_a2dcbcf1fac267248ea6ed756494414c8"><div class="ttname"><a href="classompl_1_1base_1_1CompoundStateSpace.html#a2dcbcf1fac267248ea6ed756494414c8">ompl::base::CompoundStateSpace::CompoundStateSpace</a></div><div class="ttdeci">CompoundStateSpace()</div><div class="ttdoc">Construct an empty compound state space.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8cpp_source.html#l00856">StateSpace.cpp:856</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundStateSpace_html_a36dbd25ce75aaee3b053b176c1892e22"><div class="ttname"><a href="classompl_1_1base_1_1CompoundStateSpace.html#a36dbd25ce75aaee3b053b176c1892e22">ompl::base::CompoundStateSpace::isMetricSpace</a></div><div class="ttdeci">bool isMetricSpace() const override</div><div class="ttdoc">Return true if the distance function associated with the space is a metric.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8cpp_source.html#l00904">StateSpace.cpp:904</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundStateSpace_html_a8c53501d4730a16782ad9619e8423d15"><div class="ttname"><a href="classompl_1_1base_1_1CompoundStateSpace.html#a8c53501d4730a16782ad9619e8423d15">ompl::base::CompoundStateSpace::componentCount_</a></div><div class="ttdeci">unsigned int componentCount_</div><div class="ttdoc">The number of components.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8h_source.html#l00768">StateSpace.h:768</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundStateSpace_html_ae5f43ed0a30998604b18f50b007455b4"><div class="ttname"><a href="classompl_1_1base_1_1CompoundStateSpace.html#ae5f43ed0a30998604b18f50b007455b4">ompl::base::CompoundStateSpace::components_</a></div><div class="ttdeci">std::vector&lt; StateSpacePtr &gt; components_</div><div class="ttdoc">The state spaces that make up the compound state space.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8h_source.html#l00765">StateSpace.h:765</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1CompoundState_html_acbfb1f1ff3d5eb2315f47c13fc79a86e"><div class="ttname"><a href="classompl_1_1base_1_1CompoundState.html#acbfb1f1ff3d5eb2315f47c13fc79a86e">ompl::base::CompoundState::components</a></div><div class="ttdeci">State ** components</div><div class="ttdoc">The components that make up a compound state.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00128">State.h:128</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatMotion_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatMotion.html">ompl::base::FlatMotion</a></div><div class="ttdoc">The polynomial curve joining one pair of flat states of a differentially flat system.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00068">FlatMotion.h:69</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html">ompl::base::FlatStateSpace::StateType</a></div><div class="ttdoc">A flat output stacked with its derivatives.</div><div class="ttdef"><b>Definition</b> <a href="#l00090">FlatStateSpace.h:91</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html_a38161b1733ebfcba16ff04362b7358e6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a38161b1733ebfcba16ff04362b7358e6">ompl::base::FlatStateSpace::StateType::derivative</a></div><div class="ttdeci">RealVectorStateSpace::StateType * derivative(unsigned int level)</div><div class="ttdoc">Derivative level level of the flat output, counting the flat output itself as level 0,...</div><div class="ttdef"><b>Definition</b> <a href="#l00108">FlatStateSpace.h:108</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html_a5f4484aecbf5370b8ea3288ae401349b"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#a5f4484aecbf5370b8ea3288ae401349b">ompl::base::FlatStateSpace::StateType::derivative</a></div><div class="ttdeci">const RealVectorStateSpace::StateType * derivative(unsigned int level) const</div><div class="ttdoc">Derivative level level of the flat output, counting the flat output itself as level 0,...</div><div class="ttdef"><b>Definition</b> <a href="#l00116">FlatStateSpace.h:116</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html_aa9e6140270e413372dba83d13c2d1ba1"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#aa9e6140270e413372dba83d13c2d1ba1">ompl::base::FlatStateSpace::StateType::output</a></div><div class="ttdeci">State * output()</div><div class="ttdoc">The flat output.</div><div class="ttdef"><b>Definition</b> <a href="#l00094">FlatStateSpace.h:94</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_1_1StateType_html_ae08522c72a7a92e9e9676d257eaa4a5a"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace_1_1StateType.html#ae08522c72a7a92e9e9676d257eaa4a5a">ompl::base::FlatStateSpace::StateType::output</a></div><div class="ttdeci">const State * output() const</div><div class="ttdoc">The flat output.</div><div class="ttdef"><b>Definition</b> <a href="#l00100">FlatStateSpace.h:100</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html">ompl::base::FlatStateSpace</a></div><div class="ttdoc">A state space for planning with a differentially flat system.</div><div class="ttdef"><b>Definition</b> <a href="#l00086">FlatStateSpace.h:87</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a00bce02875edc80d93eeaa17e1733fb3"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a00bce02875edc80d93eeaa17e1733fb3">ompl::base::FlatStateSpace::distanceType_</a></div><div class="ttdeci">DistanceType distanceType_</div><div class="ttdoc">What distance measures.</div><div class="ttdef"><b>Definition</b> <a href="#l00418">FlatStateSpace.h:418</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a08b357e43806571879720ba0d1e4feff"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a08b357e43806571879720ba0d1e4feff">ompl::base::FlatStateSpace::optimalEdge</a></div><div class="ttdeci">std::optional&lt; MinimumEffortSteering::OptimalDuration &gt; optimalEdge(const State *from, const State *to, Eigen::Ref&lt; Eigen::MatrixXd &gt; initial, Eigen::Ref&lt; Eigen::MatrixXd &gt; terminal) const</div><div class="ttdoc">Solve the edge from from to to, writing the flat states it runs between into initial and terminal and...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00221">FlatStateSpace.cpp:221</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a111879c5670a4f5b3a5129463f01aa5c"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a111879c5670a4f5b3a5129463f01aa5c">ompl::base::FlatStateSpace::hasSymmetricInterpolate</a></div><div class="ttdeci">bool hasSymmetricInterpolate() const override</div><div class="ttdoc">Motions run forward in time, so a motion and its reverse are different motions.</div><div class="ttdef"><b>Definition</b> <a href="#l00344">FlatStateSpace.h:344</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a1e2a116feea20e0f2784e4b5172b84c3"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a1e2a116feea20e0f2784e4b5172b84c3">ompl::base::FlatStateSpace::getOutputSpace</a></div><div class="ttdeci">const StateSpacePtr &amp; getOutputSpace() const</div><div class="ttdoc">The flat output space supplied at construction.</div><div class="ttdef"><b>Definition</b> <a href="#l00192">FlatStateSpace.h:192</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a257cce21c0bde5ef3b877baac01078c1"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a257cce21c0bde5ef3b877baac01078c1">ompl::base::FlatStateSpace::outputValue</a></div><div class="ttdeci">double * outputValue(State *state, unsigned int index) const</div><div class="ttdoc">The value of the flat output in state at index, throwing unless the flat output space carries exactly...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00158">FlatStateSpace.cpp:158</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a28009a210ecb2c969f5813f622df9c99"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a28009a210ecb2c969f5813f622df9c99">ompl::base::FlatStateSpace::distance</a></div><div class="ttdeci">double distance(const State *state1, const State *state2) const override</div><div class="ttdoc">The distance from state1 to state2 under the current distance type.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00356">FlatStateSpace.cpp:356</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a2b36d7eff7e4efdc3fe133ca227ba380"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a2b36d7eff7e4efdc3fe133ca227ba380">ompl::base::FlatStateSpace::steering_</a></div><div class="ttdeci">MinimumEffortSteering steering_</div><div class="ttdoc">The steering that joins two flat states.</div><div class="ttdef"><b>Definition</b> <a href="#l00412">FlatStateSpace.h:412</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a2bcd76d9e79d446e71409d0894ea1861"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a2bcd76d9e79d446e71409d0894ea1861">ompl::base::FlatStateSpace::steer</a></div><div class="ttdeci">virtual std::optional&lt; FlatMotion &gt; steer(const State *from, const State *to) const</div><div class="ttdoc">The motion from from to to, or nothing when both are the same state at rest and there&#39;s nothing to st...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00332">FlatStateSpace.cpp:332</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a303163f747cd1339872dcb24d7b96eeb"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a303163f747cd1339872dcb24d7b96eeb">ompl::base::FlatStateSpace::getSteering</a></div><div class="ttdeci">const MinimumEffortSteering &amp; getSteering() const</div><div class="ttdoc">The steering that joins two flat states.</div><div class="ttdef"><b>Definition</b> <a href="#l00231">FlatStateSpace.h:231</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a3814e9113d881882fb024da0e7b683e5"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a3814e9113d881882fb024da0e7b683e5">ompl::base::FlatStateSpace::getRho</a></div><div class="ttdeci">double getRho() const</div><div class="ttdoc">The time penalty charged per unit duration.</div><div class="ttdef"><b>Definition</b> <a href="#l00225">FlatStateSpace.h:225</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a3d9e4c42411640b4c46ac5583e2b0c80"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a3d9e4c42411640b4c46ac5583e2b0c80">ompl::base::FlatStateSpace::interpolate</a></div><div class="ttdeci">void interpolate(const State *from, const State *to, double t, State *state) const override</div><div class="ttdoc">The state reached by following the steering polynomial from from toward to for t of its duration.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00370">FlatStateSpace.cpp:370</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a4088e5479a8e12175f404900e503c71c"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a4088e5479a8e12175f404900e503c71c">ompl::base::FlatStateSpace::getOrder</a></div><div class="ttdeci">unsigned int getOrder() const</div><div class="ttdoc">The number of derivative levels a state carries, counting the flat output itself.</div><div class="ttdef"><b>Definition</b> <a href="#l00180">FlatStateSpace.h:180</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a4dd5dbf34b6a6fabad3d7fcbe6bf0265"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a4dd5dbf34b6a6fabad3d7fcbe6bf0265">ompl::base::FlatStateSpace::chart_</a></div><div class="ttdeci">FlatChartPtr chart_</div><div class="ttdoc">The chart that maintains coordinates for steering polynomials.</div><div class="ttdef"><b>Definition</b> <a href="#l00415">FlatStateSpace.h:415</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a564b9274998f3a669dd38015df9b19cf"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a564b9274998f3a669dd38015df9b19cf">ompl::base::FlatStateSpace::getChart</a></div><div class="ttdeci">const FlatChartPtr &amp; getChart() const</div><div class="ttdoc">The chart containing steering polynomials.</div><div class="ttdef"><b>Definition</b> <a href="#l00198">FlatStateSpace.h:198</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a62aa6bd136b14ce209e6b506a2ad5553"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a62aa6bd136b14ce209e6b506a2ad5553">ompl::base::FlatStateSpace::getDistanceType</a></div><div class="ttdeci">DistanceType getDistanceType() const</div><div class="ttdoc">Get the distance measurement type.</div><div class="ttdef"><b>Definition</b> <a href="#l00247">FlatStateSpace.h:247</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a65fad060d4b13190eef9910133413e01"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a65fad060d4b13190eef9910133413e01">ompl::base::FlatStateSpace::checkDerivative</a></div><div class="ttdeci">static void checkDerivative(const StateSpacePtr &amp;derivative, unsigned int dimension)</div><div class="ttdoc">Throw unless derivative derives from ompl::base::RealVectorStateSpace and carries dimension dimension...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00148">FlatStateSpace.cpp:148</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a688380c0157828a418a36de2e2010244"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a688380c0157828a418a36de2e2010244">ompl::base::FlatStateSpace::declareParams</a></div><div class="ttdeci">void declareParams()</div><div class="ttdoc">Put rho and distance_type in the parameter set, so a benchmark configuration can sweep them without t...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00116">FlatStateSpace.cpp:116</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a6976b9446c6df61ac318bf6f036fab86"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a6976b9446c6df61ac318bf6f036fab86">ompl::base::FlatStateSpace::toFlatState</a></div><div class="ttdeci">void toFlatState(const State *state, Eigen::Ref&lt; Eigen::MatrixXd &gt; flatState) const</div><div class="ttdoc">Write the flat state state carries into flatState, which comes out with one row per derivative level ...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00194">FlatStateSpace.cpp:194</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a76b38a2052b856d4b61d942019430293"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a76b38a2052b856d4b61d942019430293">ompl::base::FlatStateSpace::outputDimension_</a></div><div class="ttdeci">unsigned int outputDimension_</div><div class="ttdoc">The number of flat output dimensions.</div><div class="ttdef"><b>Definition</b> <a href="#l00421">FlatStateSpace.h:421</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a87fda70820d2e6011147a24dd84ebd07"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a87fda70820d2e6011147a24dd84ebd07">ompl::base::FlatStateSpace::allocState</a></div><div class="ttdeci">State * allocState() const override</div><div class="ttdoc">Allocate a state that can store a point in the described space.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00498">FlatStateSpace.cpp:498</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a90bab11a06fdcaa3c5e3770e615b8e84"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84">ompl::base::FlatStateSpace::DistanceType</a></div><div class="ttdeci">DistanceType</div><div class="ttdoc">The choice of measurement for distance.</div><div class="ttdef"><b>Definition</b> <a href="#l00127">FlatStateSpace.h:128</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a90bab11a06fdcaa3c5e3770e615b8e84a440aa9a38a250e438df22892db3949d7"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a440aa9a38a250e438df22892db3949d7">ompl::base::FlatStateSpace::TRAJECTORY_COST</a></div><div class="ttdeci">@ TRAJECTORY_COST</div><div class="ttdoc">The cost of traversing a steering motion, meaning its control effort plus rho times its duration.</div><div class="ttdef"><b>Definition</b> <a href="#l00145">FlatStateSpace.h:145</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a90bab11a06fdcaa3c5e3770e615b8e84a70212897fcfea5e8344071e23a516eee">ompl::base::FlatStateSpace::FLAT_STATE_METRIC</a></div><div class="ttdeci">@ FLAT_STATE_METRIC</div><div class="ttdoc">A weighted sum of the distances within each level, the flat output included, where each level is weig...</div><div class="ttdef"><b>Definition</b> <a href="#l00135">FlatStateSpace.h:135</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a90ef93b2c55539fde5a3e307f348599c"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a90ef93b2c55539fde5a3e307f348599c">ompl::base::FlatStateSpace::checkPlanner</a></div><div class="ttdeci">void checkPlanner(const Planner *planner) const</div><div class="ttdoc">Warn about anything in planner&#39;s setup this space can&#39;t deliver on.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00461">FlatStateSpace.cpp:461</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a97067fb3f1491e23c56cf53470fa4ef3"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a97067fb3f1491e23c56cf53470fa4ef3">ompl::base::FlatStateSpace::validSegmentCount</a></div><div class="ttdeci">unsigned int validSegmentCount(const State *state1, const State *state2) const override</div><div class="ttdoc">Calculate the number of segments of maximal valid length on the motion from state1 to state2.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00431">FlatStateSpace.cpp:431</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a988aa70ddee2507f2fb1121fcafe54e6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a988aa70ddee2507f2fb1121fcafe54e6">ompl::base::FlatStateSpace::getDerivativeSpace</a></div><div class="ttdeci">RealVectorStateSpace * getDerivativeSpace(unsigned int level) const</div><div class="ttdoc">The component holding derivative level level, which has to be between 1 and the order minus one.</div><div class="ttdef"><b>Definition</b> <a href="#l00205">FlatStateSpace.h:205</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_a98c0e5f8ae61f0923c30a4b2de33ad6a"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#a98c0e5f8ae61f0923c30a4b2de33ad6a">ompl::base::FlatStateSpace::sanityChecks</a></div><div class="ttdeci">void sanityChecks() const override</div><div class="ttdoc">Run the checks that apply under the current distance type.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00444">FlatStateSpace.cpp:444</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_aa801096666d50f9ac1dbe0eb0f556d3b"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#aa801096666d50f9ac1dbe0eb0f556d3b">ompl::base::FlatStateSpace::steeringCost</a></div><div class="ttdeci">double steeringCost(const State *from, const State *to) const</div><div class="ttdoc">The cost of traversing the steering polynomial from from to to, meaning its control effort plus rho t...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00343">FlatStateSpace.cpp:343</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab041e642078e2f55be9c99e876b0202a"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab041e642078e2f55be9c99e876b0202a">ompl::base::FlatStateSpace::checkOutput</a></div><div class="ttdeci">static void checkOutput(const StateSpacePtr &amp;output, const FlatChartPtr &amp;chart)</div><div class="ttdoc">Throw unless output carries at least one dimension and chart one coordinate per dimension of it.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00138">FlatStateSpace.cpp:138</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab12fa6e60e16a910014984d73b9d16ba"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab12fa6e60e16a910014984d73b9d16ba">ompl::base::FlatStateSpace::isMetricSpace</a></div><div class="ttdeci">bool isMetricSpace() const override</div><div class="ttdoc">Only FLAT_STATE_METRIC is a metric.</div><div class="ttdef"><b>Definition</b> <a href="#l00332">FlatStateSpace.h:332</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab1c1067de126bfa3a6032cd15b1d9f17"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab1c1067de126bfa3a6032cd15b1d9f17">ompl::base::FlatStateSpace::setDistanceType</a></div><div class="ttdeci">void setDistanceType(DistanceType type)</div><div class="ttdoc">Pick the distance measurement returned from distance.</div><div class="ttdef"><b>Definition</b> <a href="#l00241">FlatStateSpace.h:241</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab70d5449cf5f23915639f608c6f0cfb6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab70d5449cf5f23915639f608c6f0cfb6">ompl::base::FlatStateSpace::getOutputDimension</a></div><div class="ttdeci">unsigned int getOutputDimension() const</div><div class="ttdoc">The number of flat output dimensions.</div><div class="ttdef"><b>Definition</b> <a href="#l00186">FlatStateSpace.h:186</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ab7218820cadba382f292fa11688bd2bf"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ab7218820cadba382f292fa11688bd2bf">ompl::base::FlatStateSpace::defaultWeights_</a></div><div class="ttdeci">std::vector&lt; double &gt; defaultWeights_</div><div class="ttdoc">The weights setDefaultWeights last wrote. setup compares against these to tell weights a caller suppl...</div><div class="ttdef"><b>Definition</b> <a href="#l00425">FlatStateSpace.h:425</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ac506b7c1baf7ab9562411797998a4744"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ac506b7c1baf7ab9562411797998a4744">ompl::base::FlatStateSpace::hasSymmetricDistance</a></div><div class="ttdeci">bool hasSymmetricDistance() const override</div><div class="ttdoc">Only FLAT_STATE_METRIC measures the same both ways.</div><div class="ttdef"><b>Definition</b> <a href="#l00338">FlatStateSpace.h:338</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ac53dc8e1ace1013499a78330eee26a10"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ac53dc8e1ace1013499a78330eee26a10">ompl::base::FlatStateSpace::setDefaultWeights</a></div><div class="ttdeci">void setDefaultWeights()</div><div class="ttdoc">Set every component weight to the reciprocal of its maximum extent, so the flat output and every deri...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00174">FlatStateSpace.cpp:174</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ac9fd37b02b9d190578f59a7d8d51e51a"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ac9fd37b02b9d190578f59a7d8d51e51a">ompl::base::FlatStateSpace::stepFraction</a></div><div class="ttdeci">double stepFraction(const State *from, const State *to, double range) const override</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00363">FlatStateSpace.cpp:363</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ade62e65032ac8c6bbda68f22672110e6"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ade62e65032ac8c6bbda68f22672110e6">ompl::base::FlatStateSpace::setRho</a></div><div class="ttdeci">void setRho(double rho)</div><div class="ttdoc">Set the time penalty charged per unit duration, which has to be positive. It defaults to magic::FLAT_...</div><div class="ttdef"><b>Definition</b> <a href="#l00219">FlatStateSpace.h:219</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ae08102d1a4c0142666825d80ee910c7c"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ae08102d1a4c0142666825d80ee910c7c">ompl::base::FlatStateSpace::setDerivativeBound</a></div><div class="ttdeci">void setDerivativeBound(unsigned int level, double bound)</div><div class="ttdoc">Bound every dimension of derivative level level to plus and minus bound.</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00184">FlatStateSpace.cpp:184</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_ae9689fd0f78c87fec47feb70587f369b"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#ae9689fd0f78c87fec47feb70587f369b">ompl::base::FlatStateSpace::registerProjections</a></div><div class="ttdeci">void registerProjections() override</div><div class="ttdoc">Register the projections for this state space. Usually, this is at least the default projection....</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00478">FlatStateSpace.cpp:478</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_af886665d91ef9db47cec77c35db87ea4"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#af886665d91ef9db47cec77c35db87ea4">ompl::base::FlatStateSpace::fromFlatState</a></div><div class="ttdeci">void fromFlatState(const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;flatState, State *state) const</div><div class="ttdoc">Read the flat state in flatState into state, which needs one row per derivative level and one column ...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00207">FlatStateSpace.cpp:207</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatStateSpace_html_afaf3f7bc481473d4d26133b1453fe99d"><div class="ttname"><a href="classompl_1_1base_1_1FlatStateSpace.html#afaf3f7bc481473d4d26133b1453fe99d">ompl::base::FlatStateSpace::FlatStateSpace</a></div><div class="ttdeci">FlatStateSpace(const StateSpacePtr &amp;output, unsigned int order, FlatChartPtr chart=nullptr)</div><div class="ttdoc">Build a flat state space over output holding order derivative levels, counting the flat output itself...</div><div class="ttdef"><b>Definition</b> <a href="FlatStateSpace_8cpp_source.html#l00074">FlatStateSpace.cpp:74</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatSteering_html_ab9c0b1c2cfd8ad43a0c666a2c3d01827"><div class="ttname"><a href="classompl_1_1base_1_1FlatSteering.html#ab9c0b1c2cfd8ad43a0c666a2c3d01827">ompl::base::FlatSteering::getRho</a></div><div class="ttdeci">double getRho() const</div><div class="ttdoc">The time penalty that cost charges per unit duration.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00192">FlatMotion.h:192</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1FlatSteering_html_aee86ed623383396aac00fbb388f26ada"><div class="ttname"><a href="classompl_1_1base_1_1FlatSteering.html#aee86ed623383396aac00fbb388f26ada">ompl::base::FlatSteering::setRho</a></div><div class="ttdeci">void setRho(double rho)</div><div class="ttdoc">Set the time penalty that cost charges per unit duration, which has to be positive....</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8cpp_source.html#l00755">FlatMotion.cpp:755</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1MinimumEffortSteering_html"><div class="ttname"><a href="classompl_1_1base_1_1MinimumEffortSteering.html">ompl::base::MinimumEffortSteering</a></div><div class="ttdoc">Steering over the duration that minimizes control effort plus the time penalty.</div><div class="ttdef"><b>Definition</b> <a href="FlatMotion_8h_source.html#l00309">FlatMotion.h:310</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1Planner_html"><div class="ttname"><a href="classompl_1_1base_1_1Planner.html">ompl::base::Planner</a></div><div class="ttdoc">Base class for a planner.</div><div class="ttdef"><b>Definition</b> <a href="Planner_8h_source.html#l00215">Planner.h:216</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorStateSpace_1_1StateType_html"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorStateSpace_1_1StateType.html">ompl::base::RealVectorStateSpace::StateType</a></div><div class="ttdoc">The definition of a state in Rn.</div><div class="ttdef"><b>Definition</b> <a href="RealVectorStateSpace_8h_source.html#l00077">RealVectorStateSpace.h:78</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1RealVectorStateSpace_html"><div class="ttname"><a href="classompl_1_1base_1_1RealVectorStateSpace.html">ompl::base::RealVectorStateSpace</a></div><div class="ttdoc">A state space representing Rn. The distance function is the L2 norm.</div><div class="ttdef"><b>Definition</b> <a href="RealVectorStateSpace_8h_source.html#l00073">RealVectorStateSpace.h:74</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1StateSpacePtr_html"><div class="ttname"><a href="classompl_1_1base_1_1StateSpacePtr.html">StateSpacePtr</a></div><div class="ttdoc">A shared pointer wrapper for ompl::base::StateSpace.</div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1StateSpace_html_a105bac649945b8de692a4d4ad3892860"><div class="ttname"><a href="classompl_1_1base_1_1StateSpace.html#a105bac649945b8de692a4d4ad3892860">ompl::base::StateSpace::sanityChecks</a></div><div class="ttdeci">virtual void sanityChecks(double zero, double eps, unsigned int flags) const</div><div class="ttdoc">Perform sanity checks for this state space. Throws an exception if failures are found.</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8cpp_source.html#l00609">StateSpace.cpp:609</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1StateSpace_html_a117467017c37377ed1a59056a8082a1b"><div class="ttname"><a href="classompl_1_1base_1_1StateSpace.html#a117467017c37377ed1a59056a8082a1b">ompl::base::StateSpace::hasSymmetricDistance</a></div><div class="ttdeci">virtual bool hasSymmetricDistance() const</div><div class="ttdoc">Check if the distance function on this state space is symmetric, i.e. distance(s1,...</div><div class="ttdef"><b>Definition</b> <a href="StateSpace_8cpp_source.html#l00780">StateSpace.cpp:780</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1State_html"><div class="ttname"><a href="classompl_1_1base_1_1State.html">ompl::base::State</a></div><div class="ttdoc">Definition of an abstract state.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00049">State.h:50</a></div></div>
+<div class="ttc" id="aclassompl_1_1base_1_1State_html_af1b51b919c418c1625ed42a3c36f2be2"><div class="ttname"><a href="classompl_1_1base_1_1State.html#af1b51b919c418c1625ed42a3c36f2be2">ompl::base::State::as</a></div><div class="ttdeci">const T * as() const</div><div class="ttdoc">Cast this instance to a desired type.</div><div class="ttdef"><b>Definition</b> <a href="base_2State_8h_source.html#l00066">State.h:66</a></div></div>
+<div class="ttc" id="anamespaceompl_1_1base_html"><div class="ttname"><a href="namespaceompl_1_1base.html">ompl::base</a></div><div class="ttdoc">This namespace contains sampling based planning routines shared by both planning under geometric cons...</div><div class="ttdef"><b>Definition</b> <a href="ConstrainedSpaceInformation_8h_source.html#l00054">ConstrainedSpaceInformation.h:55</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div>
+<footer class="footer">
+  <div class="container">
+  <a href="http://www.kavrakilab.org">Kavraki Lab</a>  &bull;
+  <a href="https://www.cs.rice.edu">Department of Computer Science</a> &bull;
+  <a href="https://www.rice.edu">Rice University</a><br/>
+  Funded in part by the <a href="https://www.nsf.gov">National Science Foundation</a><br/>
+  Documentation generated by <a href="http://www.doxygen.org/index.html">doxygen</a> 1.18.0
+  </div>
+</footer>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-9156598-2', 'auto');
+  ga('send', 'pageview');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>

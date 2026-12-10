@@ -1,0 +1,612 @@
+<!-- HTML header for doxygen 1.14.0-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="light-mode">
+<head>
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ompl: ompl::base::FlatSteering Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="ompl.css" rel="stylesheet" type="text/css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link href="ompl.css" rel="stylesheet">
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark">
+      <a class="navbar-brand" href="./index.html">OMPL</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="download.html">Download</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="docDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Documentation</a>
+            <div class="dropdown-menu" aria-labelledby="docDropdown">
+              <a class="dropdown-item" href="https://ompl.kavrakilab.org/OMPL_Primer.pdf">Primer</a>
+              <a class="dropdown-item" href="installation.html">Installation</a>
+              <a class="dropdown-item" href="tutorials.html">Tutorials</a>
+              <a class="dropdown-item" href="demos.html">Demos</a>
+              <a class="dropdown-item" href="python.html">Python Bindings</a>
+              <a class="dropdown-item" href="planners.html">Available Planners</a>
+              <a class="dropdown-item" href="plannerTerminationConditions.html">Planner Termination Conditions</a>
+              <a class="dropdown-item" href="benchmark.html">Benchmarking Planners</a>
+              <a class="dropdown-item" href="spaces.html">Available State Spaces</a>
+              <a class="dropdown-item" href="optimalPlanning.html">Optimal Planning</a>
+              <a class="dropdown-item" href="constrainedPlanning.html">Constrained Planning</a>
+              <a class="dropdown-item" href="multiLevelPlanning.html">Multilevel Planning</a>
+              <a class="dropdown-item" href="FAQ.html">FAQ</a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-header">External links</div>
+              <a class="dropdown-item" href="http://moveit.ros.org">MoveIt</a>
+              <a class="dropdown-item" href="http://plannerarena.org">Planner Arena</a>
+              <a class="dropdown-item" href="https://www.youtube.com/watch?v=jWHYR5OYqjQ">ICRA 2026 Tutorial</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="integration.html">OMPL Integrations</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="codeDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Code</a>
+            <div class="dropdown-menu" aria-labelledby="codeDropdown">
+              <a class="dropdown-item" href="api_overview.html">API Overview</a>
+              <a class="dropdown-item" href="annotated.html">Classes</a>
+              <a class="dropdown-item" href="files.html">Files</a>
+              <a class="dropdown-item" href="styleGuide.html">Style Guide</a>
+              <a class="dropdown-item" href="https://github.com/ompl/ompl">OMPL on GitHub</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://github.com/ompl/ompl/issues">Issues</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+            <div class="dropdown-menu" aria-labelledby="communityDropdown">
+              <a class="dropdown-item" href="support.html">Get Support</a>
+              <a class="dropdown-item" href="developers.html">Developers/Contributors</a>
+              <a class="dropdown-item" href="contrib.html">Submit a Contribution</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About</a>
+            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <a class="dropdown-item" href="license.html">License</a>
+              <a class="dropdown-item" href="citations.html">Citations</a>
+              <a class="dropdown-item" href="acknowledgements.html">Acknowledgments</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://ompl.kavrakilab.org/blog.html">Blog</a></li>
+        </ul>
+                <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+      </div>
+    </nav>
+  <div class="container" role="main">
+    <div>
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespaceompl.html">ompl</a></li><li class="navelem"><a href="namespaceompl_1_1base.html">base</a></li><li class="navelem"><a href="classompl_1_1base_1_1FlatSteering.html">FlatSteering</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="classompl_1_1base_1_1FlatSteering-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">ompl::base::FlatSteering Class Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>A steering structure that constructs motions between two flat states.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="FlatMotion_8h_source.html">ompl/base/spaces/flat/FlatMotion.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for ompl::base::FlatSteering:</div>
+<div class="dyncontent">
+<div class="center"><img src="classompl_1_1base_1_1FlatSteering__inherit__graph.png" border="0" usemap="#aompl_1_1base_1_1FlatSteering_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
+<map name="aompl_1_1base_1_1FlatSteering_inherit__map" id="aompl_1_1base_1_1FlatSteering_inherit__map">
+<area shape="rect" title="A steering structure that constructs motions between two flat states." alt="" coords="116,5,290,36"/>
+<area shape="rect" href="classompl_1_1base_1_1FixedDurationSteering.html" title="Steering over a duration the caller picks." alt="" coords="5,84,190,135"/>
+<area shape="poly" title=" " alt="" coords="176,45,129,86,126,81,171,47"/>
+<area shape="rect" href="classompl_1_1base_1_1MinimumEffortSteering.html" title="Steering over the duration that minimizes control effort plus the time penalty." alt="" coords="214,84,405,135"/>
+<area shape="poly" title=" " alt="" coords="234,44,282,84,277,83,232,49"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae0e39aba3bb0760daf0f90c0e090fda9" id="r_ae0e39aba3bb0760daf0f90c0e090fda9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae0e39aba3bb0760daf0f90c0e090fda9">FlatSteering</a> (unsigned int order)</td></tr>
+<tr class="memdesc:ae0e39aba3bb0760daf0f90c0e090fda9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a steering generator for states of order <em>order</em>, which has to be at least 1.  <br /></td></tr>
+<tr class="memitem:a70fd148e2b995b506932096024c8d03e" id="r_a70fd148e2b995b506932096024c8d03e"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#a70fd148e2b995b506932096024c8d03e">getOrder</a> () const</td></tr>
+<tr class="memdesc:a70fd148e2b995b506932096024c8d03e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of derivative levels a flat state carries, counting the flat output itself.  <br /></td></tr>
+<tr class="memitem:aee86ed623383396aac00fbb388f26ada" id="r_aee86ed623383396aac00fbb388f26ada"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee86ed623383396aac00fbb388f26ada">setRho</a> (double rho)</td></tr>
+<tr class="memdesc:aee86ed623383396aac00fbb388f26ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the time penalty that <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> charges per unit duration, which has to be positive. It defaults to magic::FLAT_STEERING_TIME_PENALTY.  <br /></td></tr>
+<tr class="memitem:ab9c0b1c2cfd8ad43a0c666a2c3d01827" id="r_ab9c0b1c2cfd8ad43a0c666a2c3d01827"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ab9c0b1c2cfd8ad43a0c666a2c3d01827">getRho</a> () const</td></tr>
+<tr class="memdesc:ab9c0b1c2cfd8ad43a0c666a2c3d01827"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time penalty that <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> charges per unit duration.  <br /></td></tr>
+<tr class="memitem:a86233cf96c474a6357abfe6459f8f243" id="r_a86233cf96c474a6357abfe6459f8f243"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a86233cf96c474a6357abfe6459f8f243">cost</a> (const <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp;motion) const</td></tr>
+<tr class="memdesc:a86233cf96c474a6357abfe6459f8f243"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the cost of traversing <em>motion</em>.  <br /></td></tr>
+<tr class="memitem:a5b0eec83da3588fbe5502f11b054b62c" id="r_a5b0eec83da3588fbe5502f11b054b62c"><td class="memItemLeft">virtual std::optional&lt; <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5b0eec83da3588fbe5502f11b054b62c">steer</a> (const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;from, const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;to) const =0</td></tr>
+<tr class="memdesc:a5b0eec83da3588fbe5502f11b054b62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the motion from <em>from</em> to <em>to</em>, or nothing when no motion joins them.  <br /></td></tr>
+<tr class="memitem:a039fbe199efc94237c5ca07a774efec5" id="r_a039fbe199efc94237c5ca07a774efec5"><td class="memItemLeft">virtual std::optional&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a039fbe199efc94237c5ca07a774efec5">steeringCost</a> (const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;from, const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;to) const</td></tr>
+<tr class="memdesc:a039fbe199efc94237c5ca07a774efec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> of the motion that <a class="el" href="#a5b0eec83da3588fbe5502f11b054b62c" title="steer">steer</a> makes from <em>from</em> to <em>to</em>, or nothing when no motion joins them.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:a1d2aaff325fdb776731d2821dc1c7feb" id="r_a1d2aaff325fdb776731d2821dc1c7feb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d2aaff325fdb776731d2821dc1c7feb">checkFlatStates</a> (const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;from, const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;to) const</td></tr>
+<tr class="memdesc:a1d2aaff325fdb776731d2821dc1c7feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw unless both flat states carry one row per derivative level of this steering and share a column count of at least one.  <br /></td></tr>
+<tr class="memitem:acca99da99a3246734334418557b4193f" id="r_acca99da99a3246734334418557b4193f"><td class="memItemLeft">Eigen::MatrixXd&#160;</td><td class="memItemRight"><a class="el" href="#acca99da99a3246734334418557b4193f">coefficientsOver</a> (const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;from, const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;to, double duration) const</td></tr>
+<tr class="memdesc:acca99da99a3246734334418557b4193f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the coefficients of the least-effort polynomial from <em>from</em> to <em>to</em> over <em>duration</em>, one column per axis.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a22b0aafeaf1a1b6cbb7e976144c570d4" id="r_a22b0aafeaf1a1b6cbb7e976144c570d4"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#a22b0aafeaf1a1b6cbb7e976144c570d4">order_</a></td></tr>
+<tr class="memdesc:a22b0aafeaf1a1b6cbb7e976144c570d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of derivative levels a flat state carries.  <br /></td></tr>
+<tr class="memitem:a9b4c318c1befac643cbccc25a7a2f556" id="r_a9b4c318c1befac643cbccc25a7a2f556"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9b4c318c1befac643cbccc25a7a2f556">rho_</a> {magic::FLAT_STEERING_TIME_PENALTY}</td></tr>
+<tr class="memdesc:a9b4c318c1befac643cbccc25a7a2f556"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time penalty charged per unit duration.  <br /></td></tr>
+<tr class="memitem:a4a333ac9ff38edaa05a2bac13fae6534" id="r_a4a333ac9ff38edaa05a2bac13fae6534"><td class="memItemLeft">Eigen::MatrixXd&#160;</td><td class="memItemRight"><a class="el" href="#a4a333ac9ff38edaa05a2bac13fae6534">endDerivativesInverse_</a></td></tr>
+<tr class="memdesc:a4a333ac9ff38edaa05a2bac13fae6534"><td class="mdescLeft">&#160;</td><td class="mdescRight">The inverse of the matrix of the linear system <a class="el" href="#acca99da99a3246734334418557b4193f" title="coefficientsOver">coefficientsOver</a> solves for the top <em>k</em> coefficients of a steer.  <br /></td></tr>
+<tr class="memitem:a3fb32151f756060d13c4d97b06f4f9d9" id="r_a3fb32151f756060d13c4d97b06f4f9d9"><td class="memItemLeft">Eigen::MatrixXd&#160;</td><td class="memItemRight"><a class="el" href="#a3fb32151f756060d13c4d97b06f4f9d9">effortForm_</a></td></tr>
+<tr class="memdesc:a3fb32151f756060d13c4d97b06f4f9d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quadratic form giving the control effort of a steer, scaled to a duration of 1, in terms of the shortfall its top <em>k</em> coefficients make up at the far end.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A steering structure that constructs motions between two flat states. </p>
+<p>Steering is directed, so the motion from <em>from</em> to <em>to</em> is not the reverse of the motion from <em>to</em> to <em>from</em>.</p>
+<p>Over a fixed duration, a steering of order <em>k</em> joins two flat states with the curve that fixes derivative levels 0 through <em>k</em> - 1 at both ends and spends the least control effort, meaning the integral of the squared norm of derivative level <em>k</em>. That curve is a polynomial of degree 2 <em>k</em> - 1 in every output dimension. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00173">173</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae0e39aba3bb0760daf0f90c0e090fda9" name="ae0e39aba3bb0760daf0f90c0e090fda9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0e39aba3bb0760daf0f90c0e090fda9">&#9670;&#160;</a></span>FlatSteering()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ompl::base::FlatSteering::FlatSteering </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>order</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a steering generator for states of order <em>order</em>, which has to be at least 1. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00705">705</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1d2aaff325fdb776731d2821dc1c7feb" name="a1d2aaff325fdb776731d2821dc1c7feb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d2aaff325fdb776731d2821dc1c7feb">&#9670;&#160;</a></span>checkFlatStates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ompl::base::FlatSteering::checkFlatStates </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Throw unless both flat states carry one row per derivative level of this steering and share a column count of at least one. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00827">827</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acca99da99a3246734334418557b4193f" name="acca99da99a3246734334418557b4193f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca99da99a3246734334418557b4193f">&#9670;&#160;</a></span>coefficientsOver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::MatrixXd ompl::base::FlatSteering::coefficientsOver </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>to</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>duration</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculate the coefficients of the least-effort polynomial from <em>from</em> to <em>to</em> over <em>duration</em>, one column per axis. </p>
+<p>Below is a summary of the calculation procedure for these coefficients:</p>
+<p>At order <em>k</em>, the Taylor expansion at <em>from</em> fixes the bottom <em>k</em> coefficients. We then use the value of <em>to</em> to constrain the remaining top <em>k</em> coefficients. This gives a linear system with one equation per derivative level at <em>to</em> and one unknown per top coefficient. Scaling top coefficient <em>j</em> by \(T^{k + j}\) and the shortfall at level <em>l</em> by \(T^l\), where <em>T</em> is the duration, writes the system in the time \(\sigma = t / T\) scaled to run from 0 to 1. The entry in row <em>l</em> and column <em>j</em> of its matrix is then derivative level <em>l</em> of \(\sigma^{k + j}\) at \(\sigma = 1\). That matrix is the same for every duration, and its inverse sits in <a class="el" href="#a4a333ac9ff38edaa05a2bac13fae6534" title="endDerivativesInverse_">endDerivativesInverse_</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00776">776</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a86233cf96c474a6357abfe6459f8f243" name="a86233cf96c474a6357abfe6459f8f243"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86233cf96c474a6357abfe6459f8f243">&#9670;&#160;</a></span>cost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ompl::base::FlatSteering::cost </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>motion</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates the cost of traversing <em>motion</em>. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00762">762</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a70fd148e2b995b506932096024c8d03e" name="a70fd148e2b995b506932096024c8d03e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70fd148e2b995b506932096024c8d03e">&#9670;&#160;</a></span>getOrder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int ompl::base::FlatSteering::getOrder </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The number of derivative levels a flat state carries, counting the flat output itself. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00182">182</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<a id="ab9c0b1c2cfd8ad43a0c666a2c3d01827" name="ab9c0b1c2cfd8ad43a0c666a2c3d01827"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9c0b1c2cfd8ad43a0c666a2c3d01827">&#9670;&#160;</a></span>getRho()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ompl::base::FlatSteering::getRho </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The time penalty that <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> charges per unit duration. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00192">192</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<a id="aee86ed623383396aac00fbb388f26ada" name="aee86ed623383396aac00fbb388f26ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee86ed623383396aac00fbb388f26ada">&#9670;&#160;</a></span>setRho()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ompl::base::FlatSteering::setRho </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>rho</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the time penalty that <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> charges per unit duration, which has to be positive. It defaults to magic::FLAT_STEERING_TIME_PENALTY. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00755">755</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5b0eec83da3588fbe5502f11b054b62c" name="a5b0eec83da3588fbe5502f11b054b62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b0eec83da3588fbe5502f11b054b62c">&#9670;&#160;</a></span>steer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::optional&lt; <a class="el" href="classompl_1_1base_1_1FlatMotion.html">FlatMotion</a> &gt; ompl::base::FlatSteering::steer </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the motion from <em>from</em> to <em>to</em>, or nothing when no motion joins them. </p>
+
+<p>Implemented in <a class="el" href="classompl_1_1base_1_1FixedDurationSteering.html#a9318825bdfb939666f022141efcb91a7">ompl::base::FixedDurationSteering</a>, and <a class="el" href="classompl_1_1base_1_1MinimumEffortSteering.html#a51ede687aaf419d3f693ccf383991ec3">ompl::base::MinimumEffortSteering</a>.</p>
+
+</div>
+</div>
+<a id="a039fbe199efc94237c5ca07a774efec5" name="a039fbe199efc94237c5ca07a774efec5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a039fbe199efc94237c5ca07a774efec5">&#9670;&#160;</a></span>steeringCost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; double &gt; ompl::base::FlatSteering::steeringCost </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::MatrixXd &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="#a86233cf96c474a6357abfe6459f8f243" title="cost">cost</a> of the motion that <a class="el" href="#a5b0eec83da3588fbe5502f11b054b62c" title="steer">steer</a> makes from <em>from</em> to <em>to</em>, or nothing when no motion joins them. </p>
+<p>By default this builds the motion with <a class="el" href="#a5b0eec83da3588fbe5502f11b054b62c" title="steer">steer</a> and returns its cost. A subclass that knows the cost in closed form should override this to skip building the motion. </p>
+
+<p>Reimplemented in <a class="el" href="classompl_1_1base_1_1FixedDurationSteering.html#a77b68e5eaee0282f884c89f62d1274b5">ompl::base::FixedDurationSteering</a>, and <a class="el" href="classompl_1_1base_1_1MinimumEffortSteering.html#abd5603d5bad984d321f06e37c447ece5">ompl::base::MinimumEffortSteering</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8cpp_source.html#l00767">767</a> of file <a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a3fb32151f756060d13c4d97b06f4f9d9" name="a3fb32151f756060d13c4d97b06f4f9d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fb32151f756060d13c4d97b06f4f9d9">&#9670;&#160;</a></span>effortForm_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::MatrixXd ompl::base::FlatSteering::effortForm_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The quadratic form giving the control effort of a steer, scaled to a duration of 1, in terms of the shortfall its top <em>k</em> coefficients make up at the far end. </p>
+<p>This is the inverse of the controllability Gramian of a chain of <em>k</em> integrators over a duration of 1, and its entries are integers. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00260">260</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<a id="a4a333ac9ff38edaa05a2bac13fae6534" name="a4a333ac9ff38edaa05a2bac13fae6534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a333ac9ff38edaa05a2bac13fae6534">&#9670;&#160;</a></span>endDerivativesInverse_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::MatrixXd ompl::base::FlatSteering::endDerivativesInverse_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The inverse of the matrix of the linear system <a class="el" href="#acca99da99a3246734334418557b4193f" title="coefficientsOver">coefficientsOver</a> solves for the top <em>k</em> coefficients of a steer. </p>
+<p>In the scaled time \(\sigma\) that <a class="el" href="#acca99da99a3246734334418557b4193f" title="coefficientsOver">coefficientsOver</a> describes, the entry in row <em>l</em> and column <em>j</em> of that matrix is derivative level <em>l</em> of \(\sigma^{k + j}\) at \(\sigma = 1\). Multiplying the scaled residuals at the far end by this inverse gives the scaled top coefficients. Each entry comes from a closed form and is correctly rounded. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00252">252</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<a id="a22b0aafeaf1a1b6cbb7e976144c570d4" name="a22b0aafeaf1a1b6cbb7e976144c570d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22b0aafeaf1a1b6cbb7e976144c570d4">&#9670;&#160;</a></span>order_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned int ompl::base::FlatSteering::order_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The number of derivative levels a flat state carries. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00238">238</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<a id="a9b4c318c1befac643cbccc25a7a2f556" name="a9b4c318c1befac643cbccc25a7a2f556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b4c318c1befac643cbccc25a7a2f556">&#9670;&#160;</a></span>rho_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ompl::base::FlatSteering::rho_ {magic::FLAT_STEERING_TIME_PENALTY}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The time penalty charged per unit duration. </p>
+
+<p class="definition">Definition at line <a class="el" href="FlatMotion_8h_source.html#l00241">241</a> of file <a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>ompl/base/spaces/flat/<a class="el" href="FlatMotion_8h_source.html">FlatMotion.h</a></li>
+<li>ompl/base/spaces/flat/src/<a class="el" href="FlatMotion_8cpp_source.html">FlatMotion.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div>
+<footer class="footer">
+  <div class="container">
+  <a href="http://www.kavrakilab.org">Kavraki Lab</a>  &bull;
+  <a href="https://www.cs.rice.edu">Department of Computer Science</a> &bull;
+  <a href="https://www.rice.edu">Rice University</a><br/>
+  Funded in part by the <a href="https://www.nsf.gov">National Science Foundation</a><br/>
+  Documentation generated by <a href="http://www.doxygen.org/index.html">doxygen</a> 1.18.0
+  </div>
+</footer>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-9156598-2', 'auto');
+  ga('send', 'pageview');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+</body>
+</html>
