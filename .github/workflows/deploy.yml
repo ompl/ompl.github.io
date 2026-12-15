@@ -1,0 +1,76 @@
+name: Build and deploy website
+
+on:
+  workflow_dispatch:
+    inputs:
+      ompl_ref:
+        description: "OMPL commit SHA, tag or branch to build the website from"
+        required: true
+        default: main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a deployment that is in progress; queue the next one instead.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  OMPL_REF: ${{ inputs.ompl_ref }}
+  DOXYGEN_VERSION: "1.18.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          path: site-repo
+
+      - name: Check out OMPL at ${{ env.OMPL_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: ompl/ompl
+          ref: ${{ env.OMPL_REF }}
+          path: ompl
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y -qq
+          sudo apt-get install -y -qq --no-install-recommends cmake graphviz
+          tag="Release_${DOXYGEN_VERSION//./_}"
+          curl -fsSL "https://github.com/doxygen/doxygen/releases/download/${tag}/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/doxygen-${DOXYGEN_VERSION}/bin" >> "$GITHUB_PATH"
+
+      - name: Build website
+        run: site-repo/scripts/build-site.sh ompl _site
+
+      - name: Summary
+        run: |
+          {
+            echo "### Website build"
+            echo "- OMPL ref: \`${OMPL_REF}\`"
+            echo "- OMPL commit: \`$(git -C ompl rev-parse HEAD)\`"
+            echo "- Doxygen: \`$(doxygen --version)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
