@@ -20,5 +20,4 @@ Actions → "Build and deploy website" → Run workflow, then enter the OMPL com
 scripts/build-site.sh ~/src/ompl /tmp/site
 ```
 
-This needs cmake, doxygen (1.18.0 for the deployed site) and graphviz. The OMPL checkout must include the
-standalone `doc/` CMake project (added after OMPL 2.0.3); older refs cannot be built with this script.
+This needs cmake, doxygen and graphviz. The OMPL checkout must include the standalone `doc/` CMake project (added after OMPL 2.0.3); older refs cannot be built with this script.
